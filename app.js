@@ -3,7 +3,7 @@
   const WUNSCH_SCHLUESSEL = "filmdenker.wunschliste";
   const $ = (s) => document.querySelector(s);
   const zustand = {
-    filme: [], nachId: {}, denker: {}, links: {}, wunsch: [], stoff: {}, denken: {}, zeit: { epochen: [], denker: {} }, thesen: {}, portraets: {}, gelesen: {}, watchlist: { themen: {}, filme: {} }, wl: { thema: "", stimmung: "", zufall: null }, regie: { bergman: [], tarkowski: [] }, denkerAnsicht: "zeitstrahl", wiederMeldung: null,
+    filme: [], nachId: {}, denker: {}, links: {}, wunsch: [], stoff: {}, denken: {}, zeit: { epochen: [], denker: {} }, thesen: {}, portraets: {}, gelesen: {}, watchlist: { themen: {}, filme: {} }, wl: { thema: "", stimmung: "", zufall: null }, regie: { bergman: [], tarkowski: [] }, merkliste: [], stand: "", denkerAnsicht: "zeitstrahl", wiederMeldung: null,
     vorrat: [], versatz: 0, notizen: [], entwurf: null, notizSuche: "",
     treffer: [], gezeigt: 0, filter: "alle", suche: "", sortierung: "zuletzt", jahrzehnt: "",
   };
@@ -605,7 +605,11 @@
   function watchlistZeichnen() {
     const W = zustand.watchlist, wl = zustand.wl;
     const q = normal(zustand.suche.trim());
-    const alle = Object.entries(W.filme);
+    // Welche Filme auf der Watchlist stehen, kommt aus dem letzten Export; watchlist.json liefert nur die Beschreibungen.
+    const alle = zustand.merkliste.map((m) => {
+      const k = aliasVon(m.titel, m.jahr);
+      return [k, W.filme[k] ?? { titel: m.titel, jahr: m.jahr, url: m.url, themen: [], stimmung: "", warum: "Neu auf deiner Watchlist, noch ohne Beschreibung." }];
+    });
     const offen = alle.filter(([k]) => !zustand.nachId[k]);
     const gesehen = alle.length - offen.length;
     const je = stellungenJeDenker();
@@ -652,7 +656,7 @@
     $("#watchlist").innerHTML = `
       <div class="block">
         <h2>Was schaue ich als Nächstes?</h2>
-        <p class="leise">${offen.length} Filme auf deiner Watchlist${gesehen ? `, ${gesehen} davon inzwischen gesehen und ausgeblendet` : ""}. Stand: Letterboxd-Export vom 10.11.2026.</p>
+        <p class="leise">${offen.length} Filme auf deiner Watchlist${gesehen ? ` (${gesehen} inzwischen gesehen und ausgeblendet)` : ""}. Stand: Letterboxd-Export${exportDatum() ? ` vom ${exportDatum()}` : ""}.</p>
         <p class="unter leise">Wonach ist dir?</p>
         <div class="chips umbruch">${chip("thema", "", "Egal")}${Object.entries(W.themen).filter(([t]) => genutzt.has(t)).map(([t, n]) => chip("thema", t, text(n))).join("")}</div>
         <p class="unter leise">Wie schwer darf es sein?</p>
@@ -662,6 +666,8 @@
       ${liste.length ? `<div class="wl-liste">${liste.map(karte).join("")}</div>` : `<p class="leise mitte">Kein Film passt zu dieser Auswahl.</p>`}
       <p class="leise rand">Oben stehen Filme, die zu deinem Profil, deinen gelesenen Porträts und deinen hoch bewerteten Filmen passen.</p>`;
   }
+  // Der Exportordner heißt z. B. letterboxd-peterhentai-2026-12-02-12-15-utc.
+  const exportDatum = () => { const m = zustand.stand.match(/(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
   function wlWaehlen(art, wert) {
     zustand.wl[art] = zustand.wl[art] === wert ? "" : wert;
     zustand.wl.zufall = null;
@@ -669,7 +675,7 @@
   }
   function wlZufall() {
     const karten = [...document.querySelectorAll("#watchlist .wl h3")];
-    const offen = Object.entries(zustand.watchlist.filme).filter(([k, e]) => !zustand.nachId[k]
+    const offen = zustand.merkliste.map((m) => [aliasVon(m.titel, m.jahr), zustand.watchlist.filme[aliasVon(m.titel, m.jahr)] ?? { themen: [] }]).filter(([k, e]) => !zustand.nachId[k]
       && (!zustand.wl.thema || e.themen.includes(zustand.wl.thema)) && (!zustand.wl.stimmung || e.stimmung === zustand.wl.stimmung));
     if (!offen.length || !karten.length) return;
     let wahl;
@@ -1146,6 +1152,8 @@
       zustand.zeit = zeit;
       zustand.portraets = portraets;
       zustand.filme = daten.filme;
+      zustand.merkliste = daten.merkliste ?? [];
+      zustand.stand = daten.stand ?? "";
       zustand.filme.forEach(verzeichnen);
       try { feedEinarbeiten(JSON.parse(localStorage.getItem(FEED_SCHLUESSEL))?.filme ?? []); } catch { /* kein gemerkter Feed */ }
       zustand.denker = { ...denker.denker, ...impulse.denker };
