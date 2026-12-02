@@ -3,7 +3,7 @@
   const WUNSCH_SCHLUESSEL = "filmdenker.wunschliste";
   const $ = (s) => document.querySelector(s);
   const zustand = {
-    filme: [], nachId: {}, denker: {}, links: {}, wunsch: [], stoff: {}, denken: {}, zeit: { epochen: [], denker: {} }, thesen: {}, portraets: {}, gelesen: {}, denkerAnsicht: "zeitstrahl", wiederMeldung: null,
+    filme: [], nachId: {}, denker: {}, links: {}, wunsch: [], stoff: {}, denken: {}, zeit: { epochen: [], denker: {} }, thesen: {}, portraets: {}, gelesen: {}, watchlist: { themen: {}, filme: {} }, wl: { thema: "", stimmung: "", zufall: null }, denkerAnsicht: "zeitstrahl", wiederMeldung: null,
     vorrat: [], versatz: 0, notizen: [], entwurf: null, notizSuche: "",
     treffer: [], gezeigt: 0, filter: "alle", suche: "", sortierung: "zuletzt", jahrzehnt: "",
   };
@@ -54,6 +54,14 @@
   };
 
   function berechnen() {
+    const istWl = zustand.filter === "watchlist";
+    $("#watchlist").hidden = !istWl;
+    $("#liste").hidden = istWl;
+    if (istWl) {
+      zustand.treffer = []; zustand.gezeigt = 0;
+      $("#liste").innerHTML = ""; $("#leer").hidden = true; $("#zaehler").textContent = "Watchlist";
+      return watchlistZeichnen();
+    }
     const q = normal(zustand.suche.trim());
     const istLiebling = zustand.filter === "liebling" && zustand.sortierung === "zuletzt";
     zustand.treffer = zustand.filme
@@ -592,6 +600,84 @@
     ansichtZeigen("heute");
   }
 
+  // ---- Watchlist: Was schaue ich als Nächstes? ----
+  function watchlistZeichnen() {
+    const W = zustand.watchlist, wl = zustand.wl;
+    const q = normal(zustand.suche.trim());
+    const alle = Object.entries(W.filme);
+    const offen = alle.filter(([k]) => !zustand.nachId[k]);
+    const gesehen = alle.length - offen.length;
+    const je = stellungenJeDenker();
+    // Passung: Denker, denen du folgst, gelesene Porträts und verwandte Filme, die du hoch bewertet hast.
+    const passung = (e) => {
+      let p = 0;
+      const st = e.d && je[e.d];
+      if (st) p += (st.ja - st.nein) / st.n * 2;
+      if (e.d && zustand.gelesen[e.d]) p += 0.5;
+      const f = e.wie && zustand.nachId[e.wie];
+      if (f?.wertung) p += (f.wertung - 3.5);
+      if (f?.liebling != null) p += 1;
+      return p;
+    };
+    let liste = offen
+      .filter(([, e]) => !wl.thema || e.themen.includes(wl.thema))
+      .filter(([, e]) => !wl.stimmung || e.stimmung === wl.stimmung)
+      .filter(([, e]) => !q || normal(e.titel).includes(q))
+      .map(([k, e]) => ({ k, e, p: passung(e) }))
+      .sort((a, b) => b.p - a.p || a.e.titel.localeCompare(b.e.titel, "de"));
+    if (wl.zufall) {
+      const z = liste.find((x) => x.k === wl.zufall);
+      if (z) liste = [z, ...liste.filter((x) => x !== z)];
+    }
+    const chip = (art, wert, text_) => `<button class="chip${wl[art] === wert ? " an" : ""}" data-wl-${art}="${wert}">${text_}</button>`;
+    const genutzt = new Set(offen.flatMap(([, e]) => e.themen));
+    const karte = ({ k, e }) => {
+      const d = e.d && zustand.denker[e.d];
+      const wie = e.wie && zustand.nachId[e.wie];
+      const st = e.d && je[e.d];
+      const grund = st && st.ja > st.nein ? `Du stimmst ${d.name} meist zu` : "";
+      return `<article class="wl${wl.zufall === k ? " zufall" : ""}">
+        ${wl.zufall === k ? '<p class="art">Heute vielleicht</p>' : ""}
+        <h3>${text(e.titel)}<span class="jahr">${e.jahr ?? ""}</span></h3>
+        <p class="leise">${{ leicht: "Leicht", mittel: "Mittel", schwer: "Schwer" }[e.stimmung] ?? ""}${e.themen.filter((t) => t !== "leicht").map((t) => ` · ${text(W.themen[t])}`).join("")}${grund ? ` · <span class="marke">${text(grund)}</span>` : ""}</p>
+        <p class="fliess">${text(e.warum)}</p>
+        <div class="knoepfe">
+          ${d ? `<button class="knopf" data-denker="${e.d}">${text(d.name)}</button>` : ""}
+          ${wie ? `<button class="knopf" data-id="${wie.id}">Wie ${text(wie.titel)}</button>` : ""}
+          <a class="knopf" href="${e.url}" target="_blank" rel="noopener">Letterboxd</a>
+        </div>
+      </article>`;
+    };
+    $("#watchlist").innerHTML = `
+      <div class="block">
+        <h2>Was schaue ich als Nächstes?</h2>
+        <p class="leise">${offen.length} Filme auf deiner Watchlist${gesehen ? `, ${gesehen} davon inzwischen gesehen und ausgeblendet` : ""}. Stand: Letterboxd-Export vom 10.11.2026.</p>
+        <p class="unter leise">Wonach ist dir?</p>
+        <div class="chips umbruch">${chip("thema", "", "Egal")}${Object.entries(W.themen).filter(([t]) => genutzt.has(t)).map(([t, n]) => chip("thema", t, text(n))).join("")}</div>
+        <p class="unter leise">Wie schwer darf es sein?</p>
+        <div class="chips umbruch">${chip("stimmung", "", "Egal")}${chip("stimmung", "leicht", "Leicht")}${chip("stimmung", "mittel", "Mittel")}${chip("stimmung", "schwer", "Schwer")}</div>
+        <button class="knopf haupt" data-wl-zufall ${liste.length ? "" : "disabled"}>Überrasch mich</button>
+      </div>
+      ${liste.length ? `<div class="wl-liste">${liste.map(karte).join("")}</div>` : `<p class="leise mitte">Kein Film passt zu dieser Auswahl.</p>`}
+      <p class="leise rand">Oben stehen Filme, die zu deinem Profil, deinen gelesenen Porträts und deinen hoch bewerteten Filmen passen.</p>`;
+  }
+  function wlWaehlen(art, wert) {
+    zustand.wl[art] = zustand.wl[art] === wert ? "" : wert;
+    zustand.wl.zufall = null;
+    watchlistZeichnen();
+  }
+  function wlZufall() {
+    const karten = [...document.querySelectorAll("#watchlist .wl h3")];
+    const offen = Object.entries(zustand.watchlist.filme).filter(([k, e]) => !zustand.nachId[k]
+      && (!zustand.wl.thema || e.themen.includes(zustand.wl.thema)) && (!zustand.wl.stimmung || e.stimmung === zustand.wl.stimmung));
+    if (!offen.length || !karten.length) return;
+    let wahl;
+    do { wahl = offen[Math.floor(Math.random() * offen.length)][0]; } while (offen.length > 1 && wahl === zustand.wl.zufall);
+    zustand.wl.zufall = wahl;
+    watchlistZeichnen();
+    $("#watchlist .wl-liste")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   // ---- Live-Abgleich mit Letterboxd ----
   const FEED_SCHLUESSEL = "filmdenker.feed";
   let feedZuletzt = 0;
@@ -855,7 +941,7 @@
       const b = e.target.closest("[data-filter]");
       if (!b) return;
       zustand.filter = b.dataset.filter;
-      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("an", c === b));
+      document.querySelectorAll("#chips .chip").forEach((c) => c.classList.toggle("an", c === b));
       berechnen();
     });
     document.addEventListener("click", (e) => {
@@ -882,6 +968,11 @@
         const zurueck = !imBlatt ? null : n.bezug.art === "film" ? () => filmOeffnen(n.bezug.id) : n.bezug.art === "denker" ? () => denkerOeffnen(n.bezug.id) : null;
         return notizBearbeiten(n, zurueck);
       }
+      const wlT = e.target.closest("[data-wl-thema]");
+      if (wlT) return wlWaehlen("thema", wlT.dataset.wlThema);
+      const wlS = e.target.closest("[data-wl-stimmung]");
+      if (wlS) return wlWaehlen("stimmung", wlS.dataset.wlStimmung);
+      if (e.target.closest("[data-wl-zufall]")) return wlZufall();
       const gel = e.target.closest("[data-gelesen]");
       if (gel) return gelesenUmschalten(gel.dataset.gelesen);
       if (e.target.closest("[data-glossar]")) return glossarOeffnen();
@@ -926,11 +1017,13 @@
     denkenLaden();
     gelesenLaden();
     try {
-      const [daten, denker, impulse, vertiefung, zeit, portraets] = await Promise.all([
+      const [daten, denker, impulse, vertiefung, zeit, portraets, watchlist] = await Promise.all([
         ...["data/filme.json", "data/denker.json", "data/impulse.json", "data/vertiefung.json"].map(async (u) => (await fetch(u)).json()),
         fetch("data/zeitstrahl.json").then((r) => r.json()).catch(() => ({ epochen: [], denker: {} })),
         fetch("data/portraets.json").then((r) => r.json()).catch(() => ({})),
+        fetch("data/watchlist.json").then((r) => r.json()).catch(() => ({ themen: {}, filme: {} })),
       ]);
+      zustand.watchlist = watchlist;
       zustand.zeit = zeit;
       zustand.portraets = portraets;
       zustand.filme = daten.filme;

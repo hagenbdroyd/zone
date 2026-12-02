@@ -1,0 +1,1016 @@
+{
+ "themen": {
+  "glaube": "Glaube und Zweifel",
+  "schuld": "Schuld",
+  "tod": "Tod und Vergänglichkeit",
+  "liebe": "Liebe und Nähe",
+  "einsamkeit": "Einsamkeit",
+  "macht": "Macht und Gewalt",
+  "freiheit": "Freiheit und Auflehnung",
+  "wirklichkeit": "Wirklichkeit und Schein",
+  "zeit": "Zeit und Erinnerung",
+  "gesellschaft": "Gesellschaft und Klasse",
+  "identitaet": "Wer bin ich?",
+  "leicht": "Zum Abschalten"
+ },
+ "filme": {
+  "s:the-blues-brothers-1980": {
+   "titel": "The Blues Brothers",
+   "jahr": 1980,
+   "url": "https://boxd.it/2adi",
+   "themen": [
+    "leicht"
+   ],
+   "stimmung": "leicht",
+   "warum": "Zwei Brüder „im Auftrag des Herrn“, eine Band, endlose Verfolgungsjagden und viel Soul. Reiner Spaß zum Abschalten."
+  },
+  "s:the-brutalist-2024": {
+   "titel": "The Brutalist",
+   "jahr": 2024,
+   "url": "https://boxd.it/k4BO",
+   "themen": [
+    "gesellschaft",
+    "identitaet"
+   ],
+   "stimmung": "schwer",
+   "warum": "Ein ungarisch-jüdischer Architekt überlebt die Lager und baut in Amerika für einen reichen Gönner, der ihn zugleich fördert und besitzt. Arendt hat beschrieben, was es heißt, als Flüchtling neu anzufangen und nur geduldet zu sein.",
+   "d": "arendt",
+   "wie": "2aqc"
+  },
+  "s:open-your-eyes-1997": {
+   "titel": "Open Your Eyes",
+   "jahr": 1997,
+   "url": "https://boxd.it/27TU",
+   "themen": [
+    "wirklichkeit",
+    "identitaet"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein junger Mann wird nach einem Unfall entstellt, und sein Leben kippt in einen Traum, aus dem er nie sicher erwacht. Die Vorlage von „Vanilla Sky“ stellt Nozicks Frage nach der Erlebnismaschine: Würdest du ein künstlich schönes Leben wählen?",
+   "d": "nozick",
+   "wie": "k4aS"
+  },
+  "s:after-hours-1985": {
+   "titel": "After Hours",
+   "jahr": 1985,
+   "url": "https://boxd.it/1VfS",
+   "themen": [
+    "einsamkeit",
+    "leicht"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein Büroangestellter will in SoHo nur ein Date und gerät in eine Nacht, in der alles schiefgeht. Scorseses schwarze Komödie ist das Absurde als Albtraum: Jeder Ausweg führt zurück in dieselbe Falle.",
+   "d": "camus",
+   "wie": "2aJS"
+  },
+  "s:wild-at-heart-1990": {
+   "titel": "Wild at Heart",
+   "jahr": 1990,
+   "url": "https://boxd.it/2aii",
+   "themen": [
+    "liebe",
+    "macht"
+   ],
+   "stimmung": "mittel",
+   "warum": "Lynchs wildes Roadmovie über ein Liebespaar auf der Flucht, voller Gewalt, Elvis und Anspielungen auf den Zauberer von Oz. Weniger rätselhaft als „Lost Highway“, aber dieselbe Mischung aus Kitsch und Abgrund.",
+   "wie": "29Wc"
+  },
+  "s:rear-window-1954": {
+   "titel": "Rear Window",
+   "jahr": 1954,
+   "url": "https://boxd.it/2a6Q",
+   "themen": [
+    "wirklichkeit",
+    "einsamkeit"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein Fotograf mit Gipsbein beobachtet aus seinem Fenster die Nachbarn und glaubt, einen Mord zu sehen. Sartres Szene mit dem Schlüsselloch als Film: Wer schaut, wird selbst gesehen, und der Zuschauer schaut mit.",
+   "d": "sartre"
+  },
+  "s:the-wild-bunch-1969": {
+   "titel": "The Wild Bunch",
+   "jahr": 1969,
+   "url": "https://boxd.it/2a5y",
+   "themen": [
+    "macht",
+    "tod"
+   ],
+   "stimmung": "schwer",
+   "warum": "Alternde Banditen an der mexikanischen Grenze, ein letzter Raubzug und ein Blutbad in Zeitlupe, das 1969 schockierte. Simone Weil hätte darin gesehen, wie Gewalt Täter und Opfer gleichermaßen zu Dingen macht.",
+   "d": "weil",
+   "wie": "6ZS"
+  },
+  "s:the-virgin-suicides-1999": {
+   "titel": "The Virgin Suicides",
+   "jahr": 1999,
+   "url": "https://boxd.it/28JG",
+   "themen": [
+    "tod",
+    "einsamkeit"
+   ],
+   "stimmung": "mittel",
+   "warum": "Nachbarsjungen erinnern sich an fünf Schwestern, die sich alle das Leben nahmen, und verstehen bis heute nicht, warum. Der Film erzählt nur von außen. Levinas würde sagen: So bleibt der Andere, selbst wenn man ihn liebt, ein Geheimnis.",
+   "d": "levinas"
+  },
+  "s:city-of-god-2002": {
+   "titel": "City of God",
+   "jahr": 2002,
+   "url": "https://boxd.it/2a2a",
+   "themen": [
+    "gesellschaft",
+    "macht"
+   ],
+   "stimmung": "schwer",
+   "warum": "Kinder in einer Favela von Rio wachsen in Banden hinein, und jede Generation ist brutaler als die vorige. Girards Gedanke von der nachgeahmten Gewalt, die sich ausbreitet wie eine Ansteckung, mit großer Wucht erzählt.",
+   "d": "girard",
+   "wie": "2as8"
+  },
+  "s:fanny-and-alexander-1984": {
+   "titel": "Fanny and Alexander",
+   "jahr": 1984,
+   "url": "https://boxd.it/lXFe",
+   "themen": [
+    "zeit",
+    "glaube"
+   ],
+   "stimmung": "mittel",
+   "warum": "Die gut fünfstündige Fernsehfassung des Films, den du schon kennst. Bergman selbst hielt sie für die eigentliche Version: mehr Zeit im Haus der Ekdahls, mehr Theater, mehr Geister.",
+   "d": "nietzsche",
+   "wie": "22go"
+  },
+  "s:25th-hour-2002": {
+   "titel": "25th Hour",
+   "jahr": 2002,
+   "url": "https://boxd.it/28LC",
+   "themen": [
+    "schuld",
+    "zeit"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein Drogendealer hat noch einen Tag, bevor er sieben Jahre ins Gefängnis muss, und verbringt ihn mit Freunden und dem Vater im New York nach dem 11. September. Seneca hätte gefragt, was ein einziger Tag wiegt, wenn man ihn wirklich lebt.",
+   "d": "seneca"
+  },
+  "s:winnie-the-pooh-blood-and-honey-2023": {
+   "titel": "Winnie the Pooh: Blood and Honey",
+   "jahr": 2023,
+   "url": "https://boxd.it/B1rg",
+   "themen": [
+    "leicht"
+   ],
+   "stimmung": "leicht",
+   "warum": "Trash-Horror, in dem Pu der Bär zum Mörder wird. Weder gut noch philosophisch, nur zum Lachen mit Freunden."
+  },
+  "s:logistics-2011": {
+   "titel": "Logistics",
+   "jahr": 2011,
+   "url": "https://boxd.it/eSQC",
+   "themen": [
+    "zeit",
+    "gesellschaft"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein schwedischer Experimentalfilm, 35 Tage lang, der einen Schrittzähler auf seinem Weg rückwärts vom Laden bis in die chinesische Fabrik begleitet. Niemand schaut ihn ganz. Aber schon eine Stunde zeigt, was Marx meinte: Hinter jeder Ware stecken Wege und Arbeit, die man nicht sieht.",
+   "d": "marx"
+  },
+  "s:strange-days-1995": {
+   "titel": "Strange Days",
+   "jahr": 1995,
+   "url": "https://boxd.it/2aGO",
+   "themen": [
+    "wirklichkeit"
+   ],
+   "stimmung": "mittel",
+   "warum": "Silvester 1999 in Los Angeles: Ein Händler verkauft aufgezeichnete Erinnerungen anderer, die man direkt im Kopf abspielt. Kathryn Bigelows Film fragt wie Baudrillard, was geschieht, wenn fremde Erlebnisse wirklicher werden als die eigenen.",
+   "d": "baudrillard",
+   "wie": "2a1m"
+  },
+  "s:vivarium-2019": {
+   "titel": "Vivarium",
+   "jahr": 2019,
+   "url": "https://boxd.it/gmVE",
+   "themen": [
+    "freiheit",
+    "gesellschaft"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein junges Paar besichtigt ein Haus in einer endlosen Siedlung aus identischen Häusern und kommt nicht mehr hinaus. Dann wird ihnen ein Kind geliefert. Eine böse Parabel auf das Vorstadtleben, gut mit Camus' Sisyphos zu lesen.",
+   "d": "camus",
+   "wie": "hQYA"
+  },
+  "s:the-fire-within-1963": {
+   "titel": "The Fire Within",
+   "jahr": 1963,
+   "url": "https://boxd.it/26AM",
+   "themen": [
+    "tod",
+    "einsamkeit"
+   ],
+   "stimmung": "schwer",
+   "warum": "Ein Mann kommt aus der Entzugsklinik, besucht in Paris ein letztes Mal seine alten Freunde und sucht einen Grund weiterzuleben. Louis Malles Film stellt Camus' einzige ernste Frage, ganz ruhig und ohne Trost.",
+   "d": "camus",
+   "wie": "s:taste-of-cherry-1997"
+  },
+  "s:taste-of-cherry-1997": {
+   "titel": "Taste of Cherry",
+   "jahr": 1997,
+   "url": "https://boxd.it/1m8W",
+   "themen": [
+    "tod"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein Mann sucht jemanden, der ihn begräbt.",
+   "d": "camus"
+  },
+  "s:the-turin-horse-2011": {
+   "titel": "The Turin Horse",
+   "jahr": 2011,
+   "url": "https://boxd.it/2Qsk",
+   "themen": [
+    "tod",
+    "zeit"
+   ],
+   "stimmung": "schwer",
+   "warum": "Der Film beginnt mit Nietzsches Zusammenbruch in Turin, als er ein geschlagenes Pferd umarmt haben soll, und fragt, was aus dem Pferd wurde. Sechs Tage in einer Hütte im Sturm, in langen Einstellungen, bis das Licht ausgeht. Für Tarkowski-Geduldige.",
+   "d": "nietzsche",
+   "wie": "28PO"
+  },
+  "s:ikiru-1952": {
+   "titel": "Ikiru",
+   "jahr": 1952,
+   "url": "https://boxd.it/251c",
+   "themen": [
+    "tod"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein Beamter, der dreißig Jahre nur Akten gestempelt hat, erfährt, dass er Magenkrebs hat. In den Monaten, die ihm bleiben, sucht er etwas, das bleibt. Kurosawas Film ist Heideggers „Sein zum Tode“ in seiner menschlichsten Form.",
+   "d": "heidegger",
+   "wie": "29ZU"
+  },
+  "s:primer-2004": {
+   "titel": "Primer",
+   "jahr": 2004,
+   "url": "https://boxd.it/6YA",
+   "themen": [
+    "zeit",
+    "identitaet"
+   ],
+   "stimmung": "mittel",
+   "warum": "Zwei Ingenieure bauen in der Garage zufällig eine Zeitmaschine und verstricken sich in Schleifen, in denen es plötzlich mehrere von ihnen gibt. Ein Film zum mehrmaligen Schauen, mit Parfits Fragen nach Kopie und Identität.",
+   "d": "parfit",
+   "wie": "leq4"
+  },
+  "s:the-piano-teacher-2001": {
+   "titel": "The Piano Teacher",
+   "jahr": 2001,
+   "url": "https://boxd.it/2886",
+   "themen": [
+    "liebe",
+    "macht"
+   ],
+   "stimmung": "schwer",
+   "warum": "Eine Klavierprofessorin in Wien, die noch bei ihrer Mutter lebt, beginnt eine Beziehung zu einem Schüler, die sie nur über Kontrolle und Demütigung zulassen kann. Hanekes Film ist schwer auszuhalten und zeigt, wovon Freud beim verdrängten Begehren spricht.",
+   "d": "freud",
+   "wie": "1Rio"
+  },
+  "s:lake-mungo-2008": {
+   "titel": "Lake Mungo",
+   "jahr": 2008,
+   "url": "https://boxd.it/1rWM",
+   "themen": [
+    "tod",
+    "wirklichkeit"
+   ],
+   "stimmung": "mittel",
+   "warum": "Eine Familie trauert um ihre ertrunkene Tochter und entdeckt in Fotos und Videos, dass sie ein Leben hatte, von dem niemand wusste. Eine leise Pseudo-Dokumentation, eher Trauerfilm als Horror. Levinas' Gedanke, dass uns der Andere immer entzogen bleibt.",
+   "d": "levinas"
+  },
+  "s:fireworks-1997": {
+   "titel": "Fireworks",
+   "jahr": 1997,
+   "url": "https://boxd.it/22mQ",
+   "themen": [
+    "tod",
+    "liebe"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein schweigsamer Polizist, dessen Frau todkrank ist, raubt eine Bank aus, um mit ihr eine letzte Reise zu machen. Takeshi Kitano wechselt zwischen plötzlicher Gewalt und stillen, fast zärtlichen Bildern. Dazu passt Epikur: Was zählt, wenn wenig Zeit bleibt?",
+   "d": "epikur"
+  },
+  "s:la-belle-noiseuse-1991": {
+   "titel": "La Belle Noiseuse",
+   "jahr": 1991,
+   "url": "https://boxd.it/1RxI",
+   "themen": [
+    "wirklichkeit",
+    "identitaet"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein alter Maler nimmt ein liegengelassenes Bild wieder auf, mit einer jungen Frau als Modell. Vier Stunden lang sieht man fast nur Zeichnen und Malen. Merleau-Ponty hat über genau das geschrieben: wie ein Maler sieht und was das mit dem Gesehenen macht.",
+   "d": "merleau",
+   "wie": "29B4"
+  },
+  "s:il-posto-1961": {
+   "titel": "Il Posto",
+   "jahr": 1961,
+   "url": "https://boxd.it/1iqC",
+   "themen": [
+    "gesellschaft",
+    "einsamkeit"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein junger Mann aus der Vorstadt bewirbt sich in Mailand um eine Lebensstelle in einem Großkonzern und bekommt sie. Ein stiller, komischer, trauriger Film über den Eintritt ins Arbeitsleben, Marx' Entfremdung im Kleinen.",
+   "d": "marx"
+  },
+  "s:the-cranes-are-flying-1957": {
+   "titel": "The Cranes Are Flying",
+   "jahr": 1957,
+   "url": "https://boxd.it/169Y",
+   "themen": [
+    "liebe",
+    "tod"
+   ],
+   "stimmung": "mittel",
+   "warum": "Eine junge Frau in Moskau wartet auf ihren Verlobten an der Front, verliert alles und macht einen Fehler, den sie sich nicht verzeiht. Der Film gewann 1958 in Cannes und hat eine Kamera, von der Tarkowskis Generation lernte.",
+   "d": "weil",
+   "wie": "s:mirror-1975"
+  },
+  "s:el-topo-1970": {
+   "titel": "El Topo",
+   "jahr": 1970,
+   "url": "https://boxd.it/1QYS",
+   "themen": [
+    "glaube"
+   ],
+   "stimmung": "schwer",
+   "warum": "Jodorowskys surrealer Western: Ein Revolverheld will die Meister der Wüste besiegen und wird danach ein heiliger Narr. Voller religiöser Bilder, Gewalt und Wahnsinn. C. G. Jung hätte die Archetypen darin geliebt.",
+   "d": "jung"
+  },
+  "s:fantastic-planet-1973": {
+   "titel": "Fantastic Planet",
+   "jahr": 1973,
+   "url": "https://boxd.it/1KnQ",
+   "themen": [
+    "freiheit",
+    "macht"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein Zeichentrickfilm: Auf einem fremden Planeten halten riesige blaue Wesen Menschen als Haustiere. Einer lernt heimlich ihr Wissen und führt den Aufstand an. Hegels Herr und Knecht als psychedelischer Traum der Siebziger.",
+   "d": "hegel"
+  },
+  "s:hard-eight-1996": {
+   "titel": "Hard Eight",
+   "jahr": 1996,
+   "url": "https://boxd.it/20DU",
+   "themen": [
+    "schuld"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein alter Spieler nimmt in Reno einen jungen Verlierer unter seine Fittiche, und der Grund dafür bleibt lange verborgen. Paul Thomas Andersons erster Film handelt von einer Schuld, die jemand still abzutragen versucht.",
+   "d": "dostojewski",
+   "wie": "20Z2"
+  },
+  "s:ashes-and-diamonds-1958": {
+   "titel": "Ashes and Diamonds",
+   "jahr": 1958,
+   "url": "https://boxd.it/23q0",
+   "themen": [
+    "macht",
+    "schuld"
+   ],
+   "stimmung": "mittel",
+   "warum": "Am letzten Kriegstag 1945 soll ein junger polnischer Widerstandskämpfer einen kommunistischen Funktionär erschießen, verliebt sich in einer Nacht und zweifelt. Wajdas Film stellt Sartres Frage, ob man für eine Sache schmutzige Hände haben muss.",
+   "d": "sartre"
+  },
+  "s:mother-2009": {
+   "titel": "Mother",
+   "jahr": 2009,
+   "url": "https://boxd.it/1m9g",
+   "themen": [
+    "schuld",
+    "liebe"
+   ],
+   "stimmung": "mittel",
+   "warum": "Eine Mutter will um jeden Preis beweisen, dass ihr geistig beeinträchtigter Sohn kein Mörder ist. Bong Joon-ho dreht die Krimigeschichte immer weiter, bis die Frage bleibt, was Liebe darf. Kant würde sagen: nicht alles.",
+   "d": "kant",
+   "wie": "hTha"
+  },
+  "s:shoplifters-2018": {
+   "titel": "Shoplifters",
+   "jahr": 2018,
+   "url": "https://boxd.it/ifY6",
+   "themen": [
+    "gesellschaft",
+    "liebe"
+   ],
+   "stimmung": "mittel",
+   "warum": "Eine Familie, die von kleinen Diebstählen lebt, nimmt ein Mädchen auf, das zu Hause misshandelt wurde. Erst nach und nach zeigt sich, wer hier mit wem verwandt ist. Kore-eda fragt, was eine Familie ausmacht, ganz im Sinn von Simone Weils Verwurzelung.",
+   "d": "weil",
+   "wie": "hTha"
+  },
+  "s:monster-2023": {
+   "titel": "Monster",
+   "jahr": 2023,
+   "url": "https://boxd.it/DJEM",
+   "themen": [
+    "wirklichkeit",
+    "identitaet"
+   ],
+   "stimmung": "mittel",
+   "warum": "Eine Mutter glaubt, ein Lehrer quäle ihren Sohn. Kore-eda erzählt dieselben Tage aus mehreren Blickwinkeln, und jedes Mal kippt das Urteil. Ein Film über vorschnelle Schuldige, wie Girard sie beschrieben hat.",
+   "d": "girard",
+   "wie": "3wEC"
+  },
+  "s:crash-1996": {
+   "titel": "Crash",
+   "jahr": 1996,
+   "url": "https://boxd.it/29n2",
+   "themen": [
+    "identitaet",
+    "wirklichkeit"
+   ],
+   "stimmung": "schwer",
+   "warum": "Menschen, die sich nach Autounfällen zu Wracks und Wunden hingezogen fühlen. Cronenbergs kühler Film nach J. G. Ballard. Baudrillard hat über die Romanvorlage geschrieben: Körper und Technik verschmelzen, bis nichts Natürliches bleibt.",
+   "d": "baudrillard"
+  },
+  "s:the-fly-1986": {
+   "titel": "The Fly",
+   "jahr": 1986,
+   "url": "https://boxd.it/1YIe",
+   "themen": [
+    "identitaet"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein Wissenschaftler testet einen Teleporter an sich selbst, und eine Fliege ist mit in der Kammer. Was folgt, ist Body-Horror und eine traurige Liebesgeschichte. Parfits Teleporter-Gedankenexperiment als Albtraum.",
+   "d": "parfit",
+   "wie": "293w"
+  },
+  "s:for-a-few-dollars-more-1965": {
+   "titel": "For a Few Dollars More",
+   "jahr": 1965,
+   "url": "https://boxd.it/29eu",
+   "themen": [
+    "leicht"
+   ],
+   "stimmung": "leicht",
+   "warum": "Zwei Kopfgeldjäger, ein Bandit und Ennio Morricones Musik. Leones Western ist zum Genießen gemacht, Schauwerte statt Thesen."
+  },
+  "s:bleeder-1999": {
+   "titel": "Bleeder",
+   "jahr": 1999,
+   "url": "https://boxd.it/1HKs",
+   "themen": [
+    "einsamkeit",
+    "macht"
+   ],
+   "stimmung": "mittel",
+   "warum": "Nicolas Winding Refns zweiter Film: Freunde in Kopenhagen zwischen Videothek, Kneipe und Kinogesprächen, und einer von ihnen kann seine Gewalt nicht mehr bei sich behalten.",
+   "wie": "780m"
+  },
+  "s:thirteen-2003": {
+   "titel": "Thirteen",
+   "jahr": 2003,
+   "url": "https://boxd.it/1UPK",
+   "themen": [
+    "identitaet"
+   ],
+   "stimmung": "mittel",
+   "warum": "Eine Dreizehnjährige will so sein wie das beliebteste Mädchen der Schule und rutscht in Drogen, Diebstahl und Selbstverletzung. Ein Lehrstück zu Girards nachahmendem Begehren, mitgeschrieben von einer damals Jugendlichen.",
+   "d": "girard"
+  },
+  "s:red-riding-the-year-of-our-lord-1983-2009": {
+   "titel": "Red Riding: The Year of Our Lord 1983",
+   "jahr": 2009,
+   "url": "https://boxd.it/97uk",
+   "themen": [
+    "macht",
+    "schuld"
+   ],
+   "stimmung": "schwer",
+   "warum": "Letzter Teil der Trilogie, in dem die Fäden um die verschwundenen Kinder zusammenlaufen und einer endlich die Wahrheit will. Erst nach den ersten beiden Teilen schauen.",
+   "d": "arendt",
+   "wie": "mkbG"
+  },
+  "s:red-riding-the-year-of-our-lord-1974-2009": {
+   "titel": "Red Riding: The Year of Our Lord 1974",
+   "jahr": 2009,
+   "url": "https://boxd.it/97sS",
+   "themen": [
+    "macht",
+    "schuld"
+   ],
+   "stimmung": "schwer",
+   "warum": "Erster Teil einer Trilogie: Ein junger Reporter recherchiert im Yorkshire der Siebziger über verschwundene Mädchen und stößt auf eine Polizei, die mit den Tätern verflochten ist. Düster und verschlungen, am besten alle Teile nacheinander.",
+   "d": "arendt",
+   "wie": "mkbG"
+  },
+  "s:metropolis-1927": {
+   "titel": "Metropolis",
+   "jahr": 1927,
+   "url": "https://boxd.it/71a",
+   "themen": [
+    "gesellschaft",
+    "macht"
+   ],
+   "stimmung": "mittel",
+   "warum": "Oben die Herren in ihren Gärten, unten die Arbeiter an den Maschinen. Fritz Langs Stummfilmklassiker ist Klassenkampf als gigantische Bildwelt, mit dem berühmten Maschinenmenschen. Marx in Bildern, mit einem Ende, das ihm nicht gefallen hätte.",
+   "d": "marx",
+   "wie": "hTha"
+  },
+  "s:sinister-2012": {
+   "titel": "Sinister",
+   "jahr": 2012,
+   "url": "https://boxd.it/2TnW",
+   "themen": [
+    "leicht"
+   ],
+   "stimmung": "leicht",
+   "warum": "Ein True-Crime-Autor findet auf dem Dachboden Super-8-Filme von Familienmorden. Solider, sehr gruseliger Horror für einen Abend, an dem man sich fürchten will."
+  },
+  "s:imperium-2016": {
+   "titel": "Imperium",
+   "jahr": 2016,
+   "url": "https://boxd.it/d0N8",
+   "themen": [
+    "identitaet",
+    "macht"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein FBI-Analyst schleust sich bei amerikanischen Neonazis ein. Je besser er die Rolle spielt, desto mehr muss er von sich verbergen. Wie in „The Departed“ geht es um Sartres Frage, wann eine Rolle zur Haut wird.",
+   "d": "sartre",
+   "wie": "28MA"
+  },
+  "s:the-deer-hunter-1978": {
+   "titel": "The Deer Hunter",
+   "jahr": 1978,
+   "url": "https://boxd.it/1T6O",
+   "themen": [
+    "tod",
+    "schuld"
+   ],
+   "stimmung": "schwer",
+   "warum": "Drei Freunde aus einer Stahlarbeiterstadt ziehen nach Vietnam, und keiner kommt als derselbe zurück. Die berühmte Szene mit dem russischen Roulette ist Jaspers' Grenzsituation in ihrer grausamsten Form.",
+   "d": "jaspers",
+   "wie": "6ZS"
+  },
+  "s:the-color-of-money-1986": {
+   "titel": "The Color of Money",
+   "jahr": 1986,
+   "url": "https://boxd.it/1SSM",
+   "themen": [
+    "leicht"
+   ],
+   "stimmung": "leicht",
+   "warum": "Scorseses Fortsetzung zu „The Hustler“: Paul Newman als alternder Billardspieler, der einen jungen Tom Cruise ausbildet. Am besten nach dem Original schauen."
+  },
+  "s:the-hustler-1961": {
+   "titel": "The Hustler",
+   "jahr": 1961,
+   "url": "https://boxd.it/298G",
+   "themen": [
+    "identitaet"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein begnadeter Billardspieler will den Champion schlagen und lernt, dass Talent ohne Charakter nichts gewinnt. Ein Film über Ehrgeiz und Selbstachtung, der gut zu Aristoteles' Frage passt, was ein gelungenes Leben ist.",
+   "d": "aristoteles"
+  },
+  "s:seven-samurai-1954": {
+   "titel": "Seven Samurai",
+   "jahr": 1954,
+   "url": "https://boxd.it/2axi",
+   "themen": [
+    "macht",
+    "freiheit"
+   ],
+   "stimmung": "mittel",
+   "warum": "Bauern heuern sieben herrenlose Samurai an, um ihr Dorf gegen Banditen zu verteidigen. Ein über dreistündiges Abenteuer, in dem man sieht, wie aus Furcht ein Bündnis entsteht, fast wie in Hobbes' Gesellschaftsvertrag.",
+   "d": "hobbes"
+  },
+  "s:green-street-hooligans-2005": {
+   "titel": "Green Street Hooligans",
+   "jahr": 2005,
+   "url": "https://boxd.it/1ZA6",
+   "themen": [
+    "macht",
+    "leicht"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein amerikanischer Student gerät in London in eine Hooligan-Firma und findet dort Zugehörigkeit durch Gewalt. Unterhaltsam, aber mit Girards Frage, wie Gruppen sich über Feinde zusammenschweißen.",
+   "d": "girard"
+  },
+  "s:poltergeist-1982": {
+   "titel": "Poltergeist",
+   "jahr": 1982,
+   "url": "https://boxd.it/2a0o",
+   "themen": [
+    "leicht"
+   ],
+   "stimmung": "leicht",
+   "warum": "Geister holen sich durch den Fernseher die jüngste Tochter einer Vorstadtfamilie. Achtzigerjahre-Grusel, der mehr Spaß als Angst macht."
+  },
+  "s:melancholia-2011": {
+   "titel": "Melancholia",
+   "jahr": 2011,
+   "url": "https://boxd.it/bPI",
+   "themen": [
+    "tod"
+   ],
+   "stimmung": "schwer",
+   "warum": "Eine schwer depressive Frau bleibt als Einzige ruhig, als ein Planet auf die Erde zurast. Lars von Trier fragt, ob die Melancholischen die Welt klarer sehen. Schopenhauer hätte Ja gesagt.",
+   "d": "schopenhauer"
+  },
+  "s:ben-hur-1959": {
+   "titel": "Ben-Hur",
+   "jahr": 1959,
+   "url": "https://boxd.it/29RQ",
+   "themen": [
+    "glaube"
+   ],
+   "stimmung": "leicht",
+   "warum": "Das große Hollywood-Epos mit dem Wagenrennen: ein jüdischer Fürst zwischen Rache und Vergebung, am Rand der Geschichte Jesu. Fast vier Stunden Monumentalkino."
+  },
+  "s:the-passion-of-the-christ-2004": {
+   "titel": "The Passion of the Christ",
+   "jahr": 2004,
+   "url": "https://boxd.it/29ZK",
+   "themen": [
+    "glaube"
+   ],
+   "stimmung": "schwer",
+   "warum": "Die letzten zwölf Stunden Jesu, auf Aramäisch und Latein, mit sehr drastischer Gewalt. Ein umstrittener Film, der fast nur auf das Leiden setzt."
+  },
+  "s:the-last-temptation-of-christ-1988": {
+   "titel": "The Last Temptation of Christ",
+   "jahr": 1988,
+   "url": "https://boxd.it/1ULe",
+   "themen": [
+    "glaube"
+   ],
+   "stimmung": "mittel",
+   "warum": "Scorseses Jesus zweifelt, fürchtet sich und wird am Kreuz versucht, ein gewöhnliches Leben zu wählen. Ein Film über Glauben als Kampf, nah an Kierkegaards Gedanken, dass Glaube ein Wagnis ohne Gewissheit ist.",
+   "d": "kierkegaard"
+  },
+  "s:silence-2016": {
+   "titel": "Silence",
+   "jahr": 2016,
+   "url": "https://boxd.it/2cAo",
+   "themen": [
+    "glaube"
+   ],
+   "stimmung": "schwer",
+   "warum": "Zwei Jesuiten reisen im 17. Jahrhundert ins christenfeindliche Japan und müssen zusehen, wie Gläubige ihretwegen gefoltert werden. Gott schweigt. Scorseses Film ist Pascals verborgener Gott und Bergmans „Winter Light“ in einem.",
+   "d": "pascal",
+   "wie": "1nrU"
+  },
+  "s:jesus-of-nazareth-1977": {
+   "titel": "Jesus of Nazareth",
+   "jahr": 1977,
+   "url": "https://boxd.it/hLhG",
+   "themen": [
+    "glaube"
+   ],
+   "stimmung": "leicht",
+   "warum": "Zeffirellis sechsstündige Fernsehverfilmung des Lebens Jesu, klassisch und andächtig erzählt. Eher zum Vergleich mit Scorseses und Gibsons Jesus als für sich."
+  },
+  "s:punishment-park-1971": {
+   "titel": "Punishment Park",
+   "jahr": 1971,
+   "url": "https://boxd.it/1tJK",
+   "themen": [
+    "macht",
+    "freiheit"
+   ],
+   "stimmung": "schwer",
+   "warum": "Eine erfundene Dokumentation: In Amerika werden Kriegsgegner vor ein Schnellgericht gestellt und dürfen statt Gefängnis eine Hetzjagd durch die Wüste wählen. Peter Watkins' Film über Strafe und Staatsgewalt, ganz im Sinn von Foucault.",
+   "d": "foucault"
+  },
+  "s:the-bridge-1959": {
+   "titel": "The Bridge",
+   "jahr": 1959,
+   "url": "https://boxd.it/28AE",
+   "themen": [
+    "tod",
+    "macht"
+   ],
+   "stimmung": "schwer",
+   "warum": "Kurz vor Kriegsende sollen sieben Schuljungen eine unwichtige Brücke verteidigen. Bernhard Wickis Antikriegsfilm zeigt, wie aus Kindern an einem Tag Kämpfer und Tote werden, so wie Simone Weil es beschrieben hat.",
+   "d": "weil",
+   "wie": "H08"
+  },
+  "s:the-41-year-old-virgin-who-knocked-up-sarah-marshall-and-felt-superbad-about-it-2010": {
+   "titel": "The 41–Year–Old Virgin Who Knocked Up Sarah Marshall and Felt Superbad About It",
+   "jahr": 2010,
+   "url": "https://boxd.it/15HK",
+   "themen": [
+    "leicht"
+   ],
+   "stimmung": "leicht",
+   "warum": "Eine Parodie auf die Komödien von Judd Apatow. Nur, wenn dir nach albernem Quatsch ist."
+  },
+  "s:awakenings-1990": {
+   "titel": "Awakenings",
+   "jahr": 1990,
+   "url": "https://boxd.it/1USu",
+   "themen": [
+    "freiheit",
+    "zeit"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein schüchterner Arzt weckt mit einem neuen Medikament Patienten, die seit Jahrzehnten wie erstarrt sind, und für einen Sommer leben sie wieder. Nach dem Buch von Oliver Sacks. Frankls Frage, was einem Leben Sinn gibt, wenn die Zeit knapp ist.",
+   "d": "frankl"
+  },
+  "s:ali-fear-eats-the-soul-1974": {
+   "titel": "Ali: Fear Eats the Soul",
+   "jahr": 1974,
+   "url": "https://boxd.it/2aRi",
+   "themen": [
+    "liebe",
+    "gesellschaft"
+   ],
+   "stimmung": "mittel",
+   "warum": "Eine verwitwete Putzfrau um die sechzig heiratet einen viel jüngeren marokkanischen Gastarbeiter, und alle um sie herum wenden sich ab. Fassbinder zeigt, wie der Blick der anderen eine Liebe zersetzt, so wie Sartre ihn beschrieben hat.",
+   "d": "sartre",
+   "wie": "B9me"
+  },
+  "s:berlin-alexanderplatz-1980": {
+   "titel": "Berlin Alexanderplatz",
+   "jahr": 1980,
+   "url": "https://boxd.it/B9mo",
+   "themen": [
+    "schuld",
+    "gesellschaft"
+   ],
+   "stimmung": "schwer",
+   "warum": "Fassbinders vierzehnteilige Serie nach Döblin: Franz Biberkopf kommt aus dem Gefängnis, schwört, anständig zu bleiben, und wird von Berlin und einem falschen Freund zermahlen. Fast fünfzehn Stunden, aber ein Lebenswerk.",
+   "d": "dostojewski"
+  },
+  "s:the-marriage-of-maria-braun-1979": {
+   "titel": "The Marriage of Maria Braun",
+   "jahr": 1979,
+   "url": "https://boxd.it/29Su",
+   "themen": [
+    "gesellschaft",
+    "liebe"
+   ],
+   "stimmung": "mittel",
+   "warum": "Eine Frau heiratet im Krieg, wartet auf ihren Mann und macht im Wirtschaftswunder Karriere, mit allem, was dazugehört. Fassbinders Bild der jungen Bundesrepublik, die Adorno so misstrauisch beobachtet hat.",
+   "d": "adorno"
+  },
+  "s:hardcore-1979": {
+   "titel": "Hardcore",
+   "jahr": 1979,
+   "url": "https://boxd.it/XyA",
+   "themen": [
+    "glaube",
+    "gesellschaft"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein streng gläubiger Geschäftsmann aus dem Mittleren Westen sucht seine verschwundene Tochter in der Pornoindustrie von Los Angeles. Paul Schrader, Drehbuchautor von „Taxi Driver“, über einen frommen Mann in der Unterwelt.",
+   "wie": "2b8y"
+  },
+  "s:cure-1997": {
+   "titel": "Cure",
+   "jahr": 1997,
+   "url": "https://boxd.it/1blA",
+   "themen": [
+    "identitaet",
+    "schuld"
+   ],
+   "stimmung": "schwer",
+   "warum": "In Tokio töten gewöhnliche Menschen plötzlich andere, ohne zu wissen warum, und jedes Mal war vorher ein seltsamer junger Mann bei ihnen. Kiyoshi Kurosawas unheimlicher Krimi spielt mit Jungs Schatten: Was in jedem schlummert, braucht nur einen Anstoß.",
+   "d": "jung",
+   "wie": "29zs"
+  },
+  "s:chronicle-2012": {
+   "titel": "Chronicle",
+   "jahr": 2012,
+   "url": "https://boxd.it/2Emk",
+   "themen": [
+    "macht",
+    "identitaet"
+   ],
+   "stimmung": "mittel",
+   "warum": "Drei Schüler bekommen telekinetische Kräfte und filmen alles mit. Einer von ihnen, gemobbt und einsam, kann mit der Macht nicht umgehen. Ein Teenagerfilm zu Platons Ring des Gyges: Was tust du, wenn dich niemand aufhalten kann?",
+   "d": "platon",
+   "wie": "hQXi"
+  },
+  "s:the-city-of-lost-children-1995": {
+   "titel": "The City of Lost Children",
+   "jahr": 1995,
+   "url": "https://boxd.it/29k8",
+   "themen": [
+    "leicht"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein Wissenschaftler, der nicht träumen kann, lässt Kinder entführen, um ihre Träume zu stehlen. Ein bizarres, verspieltes Märchen von den Machern von „Delicatessen“."
+  },
+  "s:i-m-a-cyborg-but-that-s-ok-2006": {
+   "titel": "I'm a Cyborg, But That's OK",
+   "jahr": 2006,
+   "url": "https://boxd.it/2328",
+   "themen": [
+    "identitaet",
+    "liebe"
+   ],
+   "stimmung": "leicht",
+   "warum": "Eine junge Frau in der Psychiatrie hält sich für einen Cyborg und weigert sich zu essen; ein Mitpatient findet einen Weg, mit ihrem Wahn zu leben statt dagegen. Park Chan-wooks verspielteste Arbeit.",
+   "wie": "29R2"
+  },
+  "s:creep-2014": {
+   "titel": "Creep",
+   "jahr": 2014,
+   "url": "https://boxd.it/7l4c",
+   "themen": [
+    "leicht"
+   ],
+   "stimmung": "leicht",
+   "warum": "Ein Videofilmer nimmt den Auftrag an, einen Tag lang einen Fremden zu filmen, der immer merkwürdiger wird. Kleiner, fieser Found-Footage-Horror."
+  },
+  "s:melancholie-der-engel-2009": {
+   "titel": "Melancholie der Engel",
+   "jahr": 2009,
+   "url": "https://boxd.it/4XmC",
+   "themen": [],
+   "stimmung": "schwer",
+   "warum": "Deutscher Underground-Horror, bekannt für extrem drastische, schwer erträgliche Gewalt. Nur, wenn du genau das suchst."
+  },
+  "s:marshland-2014": {
+   "titel": "Marshland",
+   "jahr": 2014,
+   "url": "https://boxd.it/6Yjo",
+   "themen": [
+    "macht",
+    "gesellschaft"
+   ],
+   "stimmung": "mittel",
+   "warum": "Andalusien 1980, kurz nach Franco: Zwei ungleiche Polizisten, einer mit dunkler Vergangenheit, suchen in den Sümpfen nach dem Mörder zweier Mädchen. Ein dichter Krimi über ein Land, das seine Vergangenheit noch nicht los ist."
+  },
+  "s:the-captain-2017": {
+   "titel": "The Captain",
+   "jahr": 2017,
+   "url": "https://boxd.it/h2os",
+   "themen": [
+    "macht",
+    "identitaet"
+   ],
+   "stimmung": "schwer",
+   "warum": "In den letzten Kriegswochen findet ein desertierter deutscher Gefreiter eine Hauptmannsuniform und wird darin zum Herrn über Leben und Tod. Nach einer wahren Geschichte. Arendts Banalität des Bösen: Es reicht eine Uniform und Leute, die gehorchen.",
+   "d": "arendt",
+   "wie": "2aq2"
+  },
+  "s:brightburn-2019": {
+   "titel": "Brightburn",
+   "jahr": 2019,
+   "url": "https://boxd.it/jk58",
+   "themen": [
+    "leicht"
+   ],
+   "stimmung": "leicht",
+   "warum": "Was wäre, wenn das Kind aus dem All, das ein Farmerpaar aufzieht, nicht Superman würde, sondern ein Monster? Horror mit einer guten Idee."
+  },
+  "s:christiane-f--1981": {
+   "titel": "Christiane F.",
+   "jahr": 1981,
+   "url": "https://boxd.it/1YiA",
+   "themen": [
+    "einsamkeit",
+    "gesellschaft"
+   ],
+   "stimmung": "schwer",
+   "warum": "Eine Dreizehnjährige aus der Gropiusstadt gerät am Bahnhof Zoo in die Heroinszene, mit David Bowie als Soundtrack ihrer Jugend. Ein deutscher Klassiker über Sucht, nah an „Requiem for a Dream“.",
+   "d": "schopenhauer",
+   "wie": "29VI"
+  },
+  "s:2025-the-world-enslaved-by-a-virus-2021": {
+   "titel": "2025: The World Enslaved by a Virus",
+   "jahr": 2021,
+   "url": "https://boxd.it/uwqu",
+   "themen": [],
+   "stimmung": "mittel",
+   "warum": "Zu diesem Film habe ich keine sicheren Angaben. Schau einfach rein."
+  },
+  "s:dekalog-1989": {
+   "titel": "Dekalog",
+   "jahr": 1989,
+   "url": "https://boxd.it/bv4u",
+   "themen": [
+    "schuld",
+    "glaube"
+   ],
+   "stimmung": "mittel",
+   "warum": "Zehn einstündige Filme, jeder lose nach einem der Zehn Gebote, alle in derselben Warschauer Hochhaussiedlung. Kieślowski stellt in jeder Folge eine moralische Frage ohne einfache Antwort. Zehn Abende, zehn Gespräche mit Kant.",
+   "d": "kant"
+  },
+  "s:ordet-1955": {
+   "titel": "Ordet",
+   "jahr": 1955,
+   "url": "https://boxd.it/Jiy",
+   "themen": [
+    "glaube"
+   ],
+   "stimmung": "schwer",
+   "warum": "Auf einem dänischen Bauernhof hält sich ein Sohn für Christus, die anderen glauben auf ihre Art oder gar nicht. Dann geschieht etwas, das man nicht erwartet. Carl Theodor Dreyers Film ist Kierkegaards Sprung in den Glauben, in langen, stillen Einstellungen.",
+   "d": "kierkegaard",
+   "wie": "1xg8"
+  },
+  "s:ulysses-gaze-1995": {
+   "titel": "Ulysses' Gaze",
+   "jahr": 1995,
+   "url": "https://boxd.it/1ApC",
+   "themen": [
+    "zeit",
+    "gesellschaft"
+   ],
+   "stimmung": "schwer",
+   "warum": "Ein Filmemacher reist durch den Balkan im Krieg, auf der Suche nach drei verschollenen Filmrollen aus den Anfängen des Kinos dort. Theo Angelopoulos' langer, trauriger Blick zurück, wie Benjamins Engel der Geschichte auf die Trümmer.",
+   "d": "benjamin",
+   "wie": "s:mirror-1975"
+  },
+  "s:sorry-baby-2025": {
+   "titel": "Sorry, Baby",
+   "jahr": 2025,
+   "url": "https://boxd.it/JKNi",
+   "themen": [
+    "identitaet",
+    "zeit"
+   ],
+   "stimmung": "mittel",
+   "warum": "Eva Victors Debüt: Eine junge Literaturdozentin versucht, nach einem schlimmen Erlebnis ihr Leben wieder in Gang zu bringen, mit leisem Humor statt großen Worten."
+  },
+  "s:possession-1981": {
+   "titel": "Possession",
+   "jahr": 1981,
+   "url": "https://boxd.it/1BPm",
+   "themen": [
+    "liebe",
+    "identitaet"
+   ],
+   "stimmung": "schwer",
+   "warum": "Ein Ehepaar in West-Berlin trennt sich, und die Frau verfällt einer Raserei, hinter der etwas Ungeheuerliches steckt. Andrzej Żuławskis Film ist Trennungsdrama und Horror zugleich, mit einer berühmten Szene in einem U-Bahn-Tunnel. Jungs Schatten in Reinform.",
+   "d": "jung",
+   "wie": "1H9G"
+  },
+  "s:first-reformed-2017": {
+   "titel": "First Reformed",
+   "jahr": 2017,
+   "url": "https://boxd.it/go9C",
+   "themen": [
+    "glaube",
+    "schuld"
+   ],
+   "stimmung": "schwer",
+   "warum": "Der Pfarrer einer fast leeren Kirche gerät nach dem Gespräch mit einem verzweifelten Umweltaktivisten in eine Glaubenskrise. Paul Schraders Film antwortet auf Bergmans „Winter Light“ und stellt Jonas' Frage: Was schulden wir der Schöpfung und den Künftigen?",
+   "d": "jonas",
+   "wie": "1nrU"
+  },
+  "s:synecdoche-new-york-2008": {
+   "titel": "Synecdoche, New York",
+   "jahr": 2008,
+   "url": "https://boxd.it/23zw",
+   "themen": [
+    "zeit",
+    "identitaet"
+   ],
+   "stimmung": "schwer",
+   "warum": "Ein Theaterregisseur, der glaubt zu sterben, baut in einer Lagerhalle eine Kopie New Yorks, um sein eigenes Leben zu inszenieren, und die Jahre vergehen. Charlie Kaufmans Film ist Montaignes Versuch, sich selbst zu beschreiben, bis man darin verschwindet.",
+   "d": "montaigne",
+   "wie": "6YK"
+  },
+  "s:woman-in-the-dunes-1964": {
+   "titel": "Woman in the Dunes",
+   "jahr": 1964,
+   "url": "https://boxd.it/1JNS",
+   "themen": [
+    "freiheit"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein Insektensammler wird in einem Dorf in einer Sandgrube bei einer Frau festgehalten, die jede Nacht den Sand wegschaufeln muss. Erst kämpft er dagegen, dann richtet er sich ein. Camus' Sisyphos, so genau verfilmt, wie es nur geht.",
+   "d": "camus"
+  },
+  "s:the-magician-1958": {
+   "titel": "The Magician",
+   "jahr": 1958,
+   "url": "https://boxd.it/1nse",
+   "themen": [
+    "wirklichkeit",
+    "glaube"
+   ],
+   "stimmung": "mittel",
+   "warum": "Ein Bergman: Ein wandernder Magier und seine Truppe werden in einem Bürgerhaus von einem Arzt geprüft, der beweisen will, dass alles Schwindel ist. Wer am Ende wen täuscht, bleibt offen. Humes Skepsis gegen Wunder trifft auf Bergmans Liebe zum Theater.",
+   "d": "hume",
+   "wie": "22go"
+  },
+  "s:dogville-2003": {
+   "titel": "Dogville",
+   "jahr": 2003,
+   "url": "https://boxd.it/2a8W",
+   "themen": [
+    "gesellschaft",
+    "macht"
+   ],
+   "stimmung": "schwer",
+   "warum": "Eine Frau auf der Flucht findet Zuflucht in einem kleinen Bergdorf, und die anständigen Bewohner nutzen sie Stück für Stück aus. Gespielt auf einer fast leeren Bühne mit Kreidestrichen statt Häusern. Lars von Triers Experiment fragt mit Hobbes, wie viel Anstand ohne Zwang übrig bleibt.",
+   "d": "hobbes",
+   "wie": "3wEC"
+  }
+ }
+}

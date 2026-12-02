@@ -250,3 +250,15 @@ label.knopf { cursor: pointer; margin-top: 12px; }
 .als-naechstes { display: grid; gap: 3px; width: 100%; text-align: left; margin-top: 16px; padding: 16px; background: var(--flaeche); border: 1px solid var(--akzent); border-radius: 14px; }
 .als-naechstes .art { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--akzent); }
 .als-naechstes .titel { font-family: var(--serif); font-size: 22px; }
+
+/* Watchlist */
+.chips.umbruch { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+#watchlist .knopf.haupt { margin-top: 16px; }
+.wl-liste { display: grid; gap: 12px; padding: 8px 16px 16px; }
+.wl { padding: 16px 18px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 16px; }
+.wl.zufall { border-color: var(--akzent); }
+.wl .art { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--akzent); }
+.wl h3 { font-family: var(--serif); font-weight: 500; font-size: 21px; margin: 0 0 2px; }
+.wl h3 .jahr { font-family: var(--sans); font-size: 14px; color: var(--leise); margin-left: 8px; }
+.wl .fliess { margin: 10px 0 0; font-size: 16px; line-height: 1.55; }
+.wl .knoepfe .knopf { margin-top: 12px; background: none; font-size: 14px; padding: 8px 12px; }
