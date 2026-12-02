@@ -3,7 +3,7 @@
   const WUNSCH_SCHLUESSEL = "filmdenker.wunschliste";
   const $ = (s) => document.querySelector(s);
   const zustand = {
-    filme: [], nachId: {}, denker: {}, links: {}, wunsch: [], stoff: {}, denken: {}, zeit: { epochen: [], denker: {} }, thesen: {}, denkerAnsicht: "zeitstrahl", wiederMeldung: null,
+    filme: [], nachId: {}, denker: {}, links: {}, wunsch: [], stoff: {}, denken: {}, zeit: { epochen: [], denker: {} }, thesen: {}, portraets: {}, gelesen: {}, denkerAnsicht: "zeitstrahl", wiederMeldung: null,
     vorrat: [], versatz: 0, notizen: [], entwurf: null, notizSuche: "",
     treffer: [], gezeigt: 0, filter: "alle", suche: "", sortierung: "zuletzt", jahrzehnt: "",
   };
@@ -229,7 +229,7 @@
       <h2 id="blatt-titel">${text(d.name)}</h2>
       <p class="leise">${text(d.daten)}${zustand.zeit.denker[id] ? ` · ${text(zustand.zeit.denker[id].richtung)}` : ""}</p>
       <div class="fliess"><p>${text(d.kurz)}</p></div>
-      <p class="lesen"><span>Zum Einstieg</span>${text(d.werk)}</p>
+      ${portraetHtml(id) || `<p class="lesen"><span>Zum Einstieg</span>${text(d.werk)}</p>`}
       ${gespraechHtml(id)}
       ${(() => {
         const e = stellungenJeDenker()[id];
@@ -244,6 +244,76 @@
           <span class="unten">${text(linkVon(f).begriff)}</span></button></li>`)
         .join("")}</ul>` : ""}
       ${notizenAbschnitt("denker", id)}`);
+    delete $("#blatt").dataset.film;
+  }
+
+  // ---- Porträts: Denker kennenlernen ----
+  const GELESEN_SCHLUESSEL = "filmdenker.gelesen";
+  function gelesenLaden() {
+    try { zustand.gelesen = JSON.parse(localStorage.getItem(GELESEN_SCHLUESSEL)) || {}; } catch { zustand.gelesen = {}; }
+  }
+  function gelesenSichern() {
+    try { localStorage.setItem(GELESEN_SCHLUESSEL, JSON.stringify(zustand.gelesen)); } catch { /* gilt dann nur bis zum Schließen */ }
+  }
+  function gelesenUmschalten(id) {
+    if (zustand.gelesen[id]) delete zustand.gelesen[id];
+    else zustand.gelesen[id] = new Date().toISOString();
+    gelesenSichern();
+    denkerZeichnen();
+    const knopf = document.querySelector(`#blatt [data-gelesen="${id}"]`);
+    if (knopf) knopf.outerHTML = gelesenKnopf(id);
+  }
+  const gelesenKnopf = (id) => zustand.gelesen[id]
+    ? `<button class="knopf gelesen an" data-gelesen="${id}">✓ Gelesen · ${zeit(zustand.gelesen[id])}</button>`
+    : `<button class="knopf gelesen" data-gelesen="${id}">Als gelesen markieren</button>`;
+  function portraetHtml(id) {
+    const p = zustand.portraets[id];
+    if (!p) return "";
+    return `<div class="portraet">
+      <h4>Leben</h4><div class="fliess"><p>${text(p.leben)}</p></div>
+      <h4>Drei Gedanken</h4>
+      <ol class="gedanken">${p.gedanken.map((g) => `<li><strong>${text(g.titel)}</strong><p>${text(g.text)}</p></li>`).join("")}</ol>
+      <h4>Begriffe</h4>
+      <dl class="begriffe">${p.begriffe.map((b) => `<dt>${text(b.wort)}</dt><dd>${text(b.text)}</dd>`).join("")}</dl>
+      <h4>Wo anfangen</h4>
+      <ul class="punkte">${p.lesen.map((l) => `<li><strong>${text(l.titel)}</strong>: ${text(l.warum)}</li>`).join("")}</ul>
+      <div class="frage"><span>Eine Frage an dich</span>${text(p.frage)}</div>
+      ${gelesenKnopf(id)}
+    </div>`;
+  }
+  function portraetsHtml() {
+    const z = zustand.zeit.denker;
+    const ids = Object.keys(zustand.portraets).filter((id) => zustand.denker[id])
+      .sort((a, b) => (z[a]?.von ?? 9999) - (z[b]?.von ?? 9999));
+    if (!ids.length) return `<p class="leise rand">Die Porträts werden gerade geschrieben.</p>`;
+    const n = ids.filter((id) => zustand.gelesen[id]).length;
+    const naechster = ids.find((id) => !zustand.gelesen[id]);
+    const zeile = (id) => {
+      const d = zustand.denker[id];
+      return `<li><button class="film" data-denker="${id}">
+        <span class="titel">${text(d.name)}</span>
+        <span class="leise">${zustand.gelesen[id] ? '<span class="marke">✓</span>' : ""}</span>
+        <span class="unten">${text(d.daten)}${z[id] ? ` · ${text(z[id].richtung)}` : ""}</span></button></li>`;
+    };
+    return `<div class="block">
+        <p class="leise">${n} von ${ids.length} Porträts gelesen</p>
+        <span class="balken" aria-hidden="true"><span class="b-ja" style="flex:${n}"></span><span style="flex:${ids.length - n}"></span></span>
+        ${naechster ? `<button class="als-naechstes" data-denker="${naechster}">
+          <span class="art">${n ? "Als Nächstes" : "Fang hier an"}</span>
+          <span class="titel">${text(zustand.denker[naechster].name)}</span>
+          <span class="leise">${text(zustand.denker[naechster].kurz)}</span></button>` : `<p class="fliess">Du hast alle Porträts gelesen.</p>`}
+        <button class="knopf" data-glossar>Alle Begriffe von A bis Z</button>
+      </div>
+      <p class="leise rand">In der Reihenfolge der Geschichte, von Laotse bis heute</p>
+      <ul class="liste">${ids.map(zeile).join("")}</ul>`;
+  }
+  function glossarOeffnen() {
+    const alle = Object.entries(zustand.portraets).filter(([id]) => zustand.denker[id])
+      .flatMap(([id, p]) => p.begriffe.map((b) => ({ ...b, id })))
+      .sort((a, b) => a.wort.localeCompare(b.wort, "de"));
+    blattZeigen(`<h2 id="blatt-titel">Begriffe</h2>
+      <p class="leise">${alle.length} Begriffe aus den Porträts. Tippe auf den Namen, um zum Denker zu kommen.</p>
+      <dl class="begriffe glossar">${alle.map((b) => `<dt>${text(b.wort)}</dt><dd>${text(b.text)} <button class="verweis" data-denker="${b.id}">${text(zustand.denker[b.id].name)}</button></dd>`).join("")}</dl>`);
     delete $("#blatt").dataset.film;
   }
 
@@ -277,7 +347,7 @@
           const auf = (e?.bezug || []).filter(([x]) => zustand.denker[x]);
           return `<li class="${n ? "" : "ohne"}">
             <button class="strahl-name" data-denker="${id}">
-              <span class="titel">${text(d.name)}</span>
+              <span class="titel">${text(d.name)}${zustand.gelesen[id] ? ' <span class="marke">✓</span>' : ""}</span>
               <span class="leise">${text(d.daten)}${e ? ` · ${text(e.richtung)}` : ""}${n ? ` · <span class="marke">${n} ${n === 1 ? "Film" : "Filme"}</span>` : ""}</span>
             </button>
             ${auf.length ? `<p class="antwort">antwortet auf ${auf.map(([x]) => `<button data-denker="${x}">${text(zustand.denker[x].name)}</button>`).join(", ")}</p>` : ""}
@@ -392,8 +462,8 @@
     const knopf = (w, t) => `<button data-dansicht="${w}" class="${a === w ? "an" : ""}" aria-pressed="${a === w}">${t}</button>`;
     $("#ansicht-denker").innerHTML = `
       <div class="block"><h2>Denker</h2></div>
-      <div class="segmente">${knopf("zeitstrahl", "Zeitstrahl")}${knopf("liste", "Deine Denker")}${knopf("profil", "Dein Profil")}</div>
-      ${a === "zeitstrahl" ? zeitstrahlHtml() : a === "liste" ? listeHtml() : profilHtml()}`;
+      <div class="segmente">${knopf("zeitstrahl", "Zeitstrahl")}${knopf("portraets", "Porträts")}${knopf("liste", "Liste")}${knopf("profil", "Profil")}</div>
+      ${a === "zeitstrahl" ? zeitstrahlHtml() : a === "portraets" ? portraetsHtml() : a === "liste" ? listeHtml() : profilHtml()}`;
   }
 
   async function wunschKopieren() {
@@ -708,7 +778,7 @@
     const melde = (t) => { $("#sicherung-meldung").textContent = t; };
     const name = `filmdenker-sicherung-${new Date().toISOString().slice(0, 10)}.json`;
     const datei = new File(
-      [JSON.stringify({ app: "filmdenker", version: 1, erstellt: new Date().toISOString(), notizen: zustand.notizen, wunsch: zustand.wunsch, denken: zustand.denken })],
+      [JSON.stringify({ app: "filmdenker", version: 1, erstellt: new Date().toISOString(), notizen: zustand.notizen, wunsch: zustand.wunsch, denken: zustand.denken, gelesen: zustand.gelesen })],
       name, { type: "application/json" }
     );
     if (navigator.canShare?.({ files: [datei] })) {
@@ -743,6 +813,10 @@
       console.error(fehler);
       notizenZeichnen();
       return melde(`Einlesen abgebrochen nach ${neu} Notizen. Vermutlich ist der Speicher voll.`);
+    }
+    if (daten.gelesen && typeof daten.gelesen === "object") {
+      zustand.gelesen = { ...daten.gelesen, ...zustand.gelesen };
+      gelesenSichern();
     }
     if (daten.denken && typeof daten.denken === "object") {
       for (const [k, v] of Object.entries(daten.denken)) {
@@ -808,6 +882,9 @@
         const zurueck = !imBlatt ? null : n.bezug.art === "film" ? () => filmOeffnen(n.bezug.id) : n.bezug.art === "denker" ? () => denkerOeffnen(n.bezug.id) : null;
         return notizBearbeiten(n, zurueck);
       }
+      const gel = e.target.closest("[data-gelesen]");
+      if (gel) return gelesenUmschalten(gel.dataset.gelesen);
+      if (e.target.closest("[data-glossar]")) return glossarOeffnen();
       const dansicht = e.target.closest("[data-dansicht]");
       if (dansicht) { zustand.denkerAnsicht = dansicht.dataset.dansicht; return denkerZeichnen(); }
       const wieder = e.target.closest("[data-wieder]");
@@ -847,12 +924,15 @@
     verdrahten();
     wunschLaden();
     denkenLaden();
+    gelesenLaden();
     try {
-      const [daten, denker, impulse, vertiefung, zeit] = await Promise.all([
+      const [daten, denker, impulse, vertiefung, zeit, portraets] = await Promise.all([
         ...["data/filme.json", "data/denker.json", "data/impulse.json", "data/vertiefung.json"].map(async (u) => (await fetch(u)).json()),
         fetch("data/zeitstrahl.json").then((r) => r.json()).catch(() => ({ epochen: [], denker: {} })),
+        fetch("data/portraets.json").then((r) => r.json()).catch(() => ({})),
       ]);
       zustand.zeit = zeit;
+      zustand.portraets = portraets;
       zustand.filme = daten.filme;
       zustand.filme.forEach(verzeichnen);
       try { feedEinarbeiten(JSON.parse(localStorage.getItem(FEED_SCHLUESSEL))?.filme ?? []); } catch { /* kein gemerkter Feed */ }
