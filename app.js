@@ -796,6 +796,20 @@
 
   // ---- Live-Abgleich mit Letterboxd ----
   const FEED_SCHLUESSEL = "filmdenker.feed";
+  // Der Feed enthält nur die letzten 50 Einträge. Alles, was je ankam, wird hier gesammelt, damit nichts herausfällt.
+  const ARCHIV_SCHLUESSEL = "filmdenker.feedarchiv";
+  function archivLesen() {
+    try { return JSON.parse(localStorage.getItem(ARCHIV_SCHLUESSEL)) || []; } catch { return []; }
+  }
+  function archivErgaenzen(eintraege) {
+    const archiv = archivLesen();
+    const schluessel = (e) => `${e.titel}|${e.jahr}|${e.datum}`;
+    const da = new Map(archiv.map((e) => [schluessel(e), e]));
+    for (const e of eintraege) if (e?.titel && e.datum) da.set(schluessel(e), e);
+    const alle = [...da.values()];
+    try { localStorage.setItem(ARCHIV_SCHLUESSEL, JSON.stringify(alle)); } catch { /* voll: dann bleibt es beim alten Stand */ }
+    return alle;
+  }
   let feedZuletzt = 0;
   function verzeichnen(f) {
     f.alias = aliasVon(f.titel, f.jahr);
@@ -846,6 +860,7 @@
       const daten = await antwort.json();
       if (daten.fehler || !Array.isArray(daten.filme)) throw new Error(daten.fehler || "unerwartete Antwort");
       try { localStorage.setItem(FEED_SCHLUESSEL, JSON.stringify(daten)); } catch { /* dann eben ohne Zwischenspeicher */ }
+      archivErgaenzen(daten.filme);
       const neu = feedEinarbeiten(daten.filme);
       if (neu) allesZeichnen();
       status(`Mit Letterboxd abgeglichen um ${new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr`);
@@ -1155,7 +1170,9 @@
       zustand.merkliste = daten.merkliste ?? [];
       zustand.stand = daten.stand ?? "";
       zustand.filme.forEach(verzeichnen);
-      try { feedEinarbeiten(JSON.parse(localStorage.getItem(FEED_SCHLUESSEL))?.filme ?? []); } catch { /* kein gemerkter Feed */ }
+      // Alter Zwischenspeicher (nur letzter Feed) wandert einmalig ins Archiv.
+      try { archivErgaenzen(JSON.parse(localStorage.getItem(FEED_SCHLUESSEL))?.filme ?? []); } catch { /* kein gemerkter Feed */ }
+      feedEinarbeiten(archivLesen());
       zustand.denker = { ...denker.denker, ...impulse.denker };
       zustand.links = denker.verknuepfungen;
       for (const [id, v] of Object.entries(vertiefung)) if (zustand.links[id]) Object.assign(zustand.links[id], v);
