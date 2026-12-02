@@ -3,7 +3,7 @@
   const WUNSCH_SCHLUESSEL = "filmdenker.wunschliste";
   const $ = (s) => document.querySelector(s);
   const zustand = {
-    filme: [], nachId: {}, denker: {}, links: {}, wunsch: [], stoff: {}, denken: {},
+    filme: [], nachId: {}, denker: {}, links: {}, wunsch: [], stoff: {}, denken: {}, zeit: { epochen: [], denker: {} }, thesen: {}, denkerAnsicht: "zeitstrahl", wiederMeldung: null,
     vorrat: [], versatz: 0, notizen: [], entwurf: null, notizSuche: "",
     treffer: [], gezeigt: 0, filter: "alle", suche: "", sortierung: "zuletzt", jahrzehnt: "",
   };
@@ -89,13 +89,28 @@
 
   // Stellung beziehen und Fragen Schritt für Schritt: gemerkt wird je Thema die Wahl (s) und wie viele Fragen offen liegen (n).
   const DENK_SCHLUESSEL = "filmdenker.denken";
+  function denkenSichern() {
+    try { localStorage.setItem(DENK_SCHLUESSEL, JSON.stringify(zustand.denken)); } catch { /* gilt dann nur bis zum Schließen */ }
+  }
   function denkenLaden() {
     try { zustand.denken = JSON.parse(localStorage.getItem(DENK_SCHLUESSEL)) || {}; } catch { zustand.denken = {}; }
+    // Ältere Einträge hatten noch keinen Zeitpunkt: ab heute zählen.
+    const jetzt = new Date().toISOString();
+    let neu = false;
+    for (const v of Object.values(zustand.denken)) if (v.s && !v.t) { v.t = jetzt; v.verlauf = [{ s: v.s, t: jetzt }]; neu = true; }
+    if (neu) denkenSichern();
   }
   function denkenSetzen(key, aenderung) {
-    zustand.denken[key] = { ...zustand.denken[key], ...aenderung };
-    try { localStorage.setItem(DENK_SCHLUESSEL, JSON.stringify(zustand.denken)); } catch { /* gilt dann nur bis zum Schließen */ }
+    const alt = zustand.denken[key] || {};
+    const eintrag = { ...alt, ...aenderung };
+    if (aenderung.s && aenderung.s !== alt.s) {
+      eintrag.t = new Date().toISOString();
+      eintrag.verlauf = [...(alt.verlauf || []), { s: aenderung.s, t: eintrag.t }];
+    }
+    zustand.denken[key] = eintrag;
+    denkenSichern();
     document.querySelectorAll("[data-denken]").forEach((el) => { if (el.dataset.denken === key) el.outerHTML = denkenHtml(key); });
+    if (aenderung.s) denkerZeichnen();
   }
   function denkenHtml(key) {
     const v = zustand.stoff[key];
@@ -125,6 +140,41 @@
   }
   const szenenHtml = (v) => `<ul class="punkte">${v.szenen.map((x) => `<li>${text(x)}</li>`).join("")}</ul>`;
   const filmStoff = (f) => `film:${zustand.links[f.id] ? f.id : f.alias}`;
+
+  // Alle Thesen mit Denker und Herkunft, damit Profil und Wiederbegegnung sie finden.
+  function thesenBauen(impulse) {
+    zustand.thesen = {};
+    for (const [id, v] of Object.entries(zustand.links)) {
+      const f = zustand.nachId[id];
+      if (v.these && f) zustand.thesen[`film:${id}`] = { these: v.these, d: v.d, film: f.id, titel: f.titel };
+    }
+    for (const e of impulse) if (e.these) zustand.thesen[`impuls:${e.d}|${e.titel}`] = { these: e.these, d: e.d, impuls: `${e.d}|${e.titel}`, titel: e.titel };
+  }
+  const jahrText = (y) => (y < 0 ? `${-y} v. Chr.` : `${y}`);
+  function vorZeit(iso) {
+    const tage = Math.floor((Date.now() - new Date(iso)) / 864e5);
+    if (tage < 1) return "heute";
+    if (tage < 2) return "gestern";
+    if (tage < 14) return `vor ${tage} Tagen`;
+    if (tage < 60) return `vor ${Math.round(tage / 7)} Wochen`;
+    if (tage < 365) return `vor ${Math.round(tage / 30)} Monaten`;
+    const j = Math.round(tage / 365);
+    return `vor ${j} ${j === 1 ? "Jahr" : "Jahren"}`;
+  }
+  const WAHL = { ja: "Stimme zu", nein: "Stimme nicht zu", offen: "Unsicher" };
+  // Stellungnahmen je Denker: { d: { ja, nein, offen, n } }
+  function stellungenJeDenker() {
+    const z = {};
+    for (const [k, v] of Object.entries(zustand.denken)) {
+      const th = zustand.thesen[k];
+      if (!v.s || !th) continue;
+      const e = (z[th.d] ??= { ja: 0, nein: 0, offen: 0, n: 0 });
+      e[v.s]++; e.n++;
+    }
+    return z;
+  }
+  const balken = (e) => `<span class="balken" aria-hidden="true">
+      <span class="b-ja" style="flex:${e.ja}"></span><span class="b-offen" style="flex:${e.offen}"></span><span class="b-nein" style="flex:${e.nein}"></span></span>`;
 
   function denkerAbschnitt(f) {
     const v = linkVon(f);
@@ -177,9 +227,15 @@
     if (!d) return;
     blattZeigen(`
       <h2 id="blatt-titel">${text(d.name)}</h2>
-      <p class="leise">${text(d.daten)}</p>
+      <p class="leise">${text(d.daten)}${zustand.zeit.denker[id] ? ` · ${text(zustand.zeit.denker[id].richtung)}` : ""}</p>
       <div class="fliess"><p>${text(d.kurz)}</p></div>
       <p class="lesen"><span>Zum Einstieg</span>${text(d.werk)}</p>
+      ${gespraechHtml(id)}
+      ${(() => {
+        const e = stellungenJeDenker()[id];
+        return e ? `<h3>Deine Stellungnahmen</h3>
+          <p class="leise">${e.n} ${e.n === 1 ? "These" : "Thesen"}: ${e.ja} zugestimmt, ${e.nein} widersprochen, ${e.offen} unsicher</p>${balken(e)}` : "";
+      })()}
       ${filmeVon(id).length ? `<h3>Deine Filme dazu</h3>
       <ul class="liste eng">${filmeVon(id)
         .map((f) => `<li><button class="film" data-id="${f.id}">
@@ -191,17 +247,53 @@
     delete $("#blatt").dataset.film;
   }
 
-  function denkerZeichnen() {
+  // Wer antwortet auf wen: aus dem Zeitstrahl, in beide Richtungen.
+  function gespraechHtml(id) {
+    const z = zustand.zeit.denker;
+    const auf = (z[id]?.bezug || []).filter(([x]) => zustand.denker[x]);
+    const von = Object.entries(z).flatMap(([x, e]) => e.bezug.filter(([y]) => y === id).map(([, wie]) => [x, wie])).filter(([x]) => zustand.denker[x]);
+    if (!auf.length && !von.length) return "";
+    const zeile = ([x, wie]) => `<li><button class="denker-kopf klein" data-denker="${x}"><span class="denker-name">${text(zustand.denker[x].name)}</span><span class="leise">${text(wie)}</span></button></li>`;
+    return `<h3>Im Gespräch</h3>
+      ${auf.length ? `<p class="leise unter">Antwortet auf</p><ul class="gespraech">${auf.map(zeile).join("")}</ul>` : ""}
+      ${von.length ? `<p class="leise unter">Wird aufgegriffen von</p><ul class="gespraech">${von.map(zeile).join("")}</ul>` : ""}`;
+  }
+
+  function zeitstrahlHtml() {
+    const z = zustand.zeit;
+    const gruppen = [...z.epochen.map((name) => ({ name, ids: [] })), { name: "Weitere", ids: [] }];
+    for (const id of Object.keys(zustand.denker)) gruppen[z.denker[id] ? z.denker[id].epoche : gruppen.length - 1].ids.push(id);
+    const von = (id) => z.denker[id]?.von ?? 9999;
+    return `<div class="zeitstrahl">${gruppen.filter((g) => g.ids.length).map((g) => {
+      g.ids.sort((x, y) => von(x) - von(y));
+      const jahre = g.ids.map((id) => z.denker[id]).filter(Boolean);
+      // Ohne Todesjahr: bei Lebenden „heute“, bei legendären Gestalten wie Laotse zählt das Geburtsjahr.
+      const ende = (e) => e.bis ?? (e.von > 1900 ? Infinity : e.von);
+      const bis = jahre.length ? Math.max(...jahre.map(ende)) : 0;
+      const spanne = jahre.length ? `${jahrText(Math.min(...jahre.map((e) => e.von)))} bis ${bis === Infinity ? "heute" : jahrText(bis)}` : "";
+      return `<h3 class="epoche">${text(g.name)}<span>${spanne}</span></h3>
+        <ol class="strahl">${g.ids.map((id) => {
+          const d = zustand.denker[id], e = z.denker[id], n = filmeVon(id).length;
+          const auf = (e?.bezug || []).filter(([x]) => zustand.denker[x]);
+          return `<li class="${n ? "" : "ohne"}">
+            <button class="strahl-name" data-denker="${id}">
+              <span class="titel">${text(d.name)}</span>
+              <span class="leise">${text(d.daten)}${e ? ` · ${text(e.richtung)}` : ""}${n ? ` · <span class="marke">${n} ${n === 1 ? "Film" : "Filme"}</span>` : ""}</span>
+            </button>
+            ${auf.length ? `<p class="antwort">antwortet auf ${auf.map(([x]) => `<button data-denker="${x}">${text(zustand.denker[x].name)}</button>`).join(", ")}</p>` : ""}
+          </li>`;
+        }).join("")}</ol>`;
+    }).join("")}</div>`;
+  }
+
+  function listeHtml() {
     const liste = Object.entries(zustand.denker)
       .map(([id, d]) => ({ id, d, anzahl: filmeVon(id).length }))
       .filter((e) => e.anzahl)
       .sort((a, b) => b.anzahl - a.anzahl || a.d.name.localeCompare(b.d.name, "de"));
     const wunschFilme = zustand.wunsch.map((id) => zustand.nachId[id]).filter(Boolean);
-    $("#ansicht-denker").innerHTML = `
-      <div class="block">
-        <h2>Denker</h2>
-        <p class="leise">${liste.length} Denker, verknüpft mit ${Object.keys(zustand.links).length} deiner Filme</p>
-      </div>
+    return `
+      <p class="leise rand">${liste.length} Denker, verknüpft mit ${Object.keys(zustand.links).length} deiner Filme</p>
       <ul class="liste">${liste
         .map((e) => `<li><button class="film" data-denker="${e.id}">
           <span class="titel">${text(e.d.name)}</span>
@@ -219,6 +311,89 @@
              <p id="wunsch-meldung" class="leise" role="status"></p>`
           : `<p class="leise">Noch leer. Öffne einen Film ohne Verknüpfung und tippe auf „Denker anfragen“.</p>`}
       </div>`;
+  }
+
+  function profilHtml() {
+    const eintraege = Object.entries(zustand.denken).filter(([k, v]) => v.s && zustand.thesen[k]);
+    const summe = { ja: 0, nein: 0, offen: 0, n: eintraege.length };
+    for (const [, v] of eintraege) summe[v.s]++;
+    if (summe.n < 3) {
+      return `<div class="block"><h2>Dein Denkerprofil</h2>
+        <p class="leise">${summe.n ? `Bisher ${summe.n} ${summe.n === 1 ? "Stellungnahme" : "Stellungnahmen"}.` : "Noch keine Stellungnahmen."} Ab drei entsteht hier dein Profil.</p>
+        <p class="fliess">Bei jedem Tagesimpuls und auf jeder Filmseite mit Denker steht eine These. Tippe dort auf „Stimme zu“, „Stimme nicht zu“ oder „Unsicher“. Daraus ergibt sich mit der Zeit, welchen Denkern du folgst und wem du widersprichst.</p></div>`;
+    }
+    const je = stellungenJeDenker();
+    const mitWert = Object.entries(je).map(([d, e]) => ({ d, e, wert: (e.ja - e.nein) / e.n }));
+    const mindest = mitWert.some((x) => x.e.n >= 2) ? 2 : 1;
+    const zaehlbar = mitWert.filter((x) => x.e.n >= mindest);
+    const zeile = (x) => `<li><button class="profil-zeile" data-denker="${x.d}">
+        <span class="titel">${text(zustand.denker[x.d]?.name ?? x.d)}</span>
+        <span class="leise">${x.e.ja} von ${x.e.n} zugestimmt${x.e.nein ? `, ${x.e.nein} widersprochen` : ""}${x.e.offen ? `, ${x.e.offen} unsicher` : ""}</span>
+        ${balken(x.e)}</button></li>`;
+    const folgen = zaehlbar.filter((x) => x.wert > 0).sort((a, b) => b.wert - a.wert || b.e.n - a.e.n).slice(0, 5);
+    const gegen = zaehlbar.filter((x) => x.wert < 0).sort((a, b) => a.wert - b.wert || b.e.n - a.e.n).slice(0, 5);
+    const offen = zaehlbar.filter((x) => x.e.offen / x.e.n >= 0.5).sort((a, b) => b.e.offen - a.e.offen).slice(0, 3);
+    // Strömungen
+    const str = {};
+    for (const { d, e } of mitWert) {
+      const r = zustand.zeit.denker[d]?.richtung;
+      if (!r) continue;
+      const s = (str[r] ??= { ja: 0, nein: 0, offen: 0, n: 0 });
+      s.ja += e.ja; s.nein += e.nein; s.offen += e.offen; s.n += e.n;
+    }
+    const stroemungen = Object.entries(str).filter(([, e]) => e.n >= 2).map(([r, e]) => ({ r, e, wert: (e.ja - e.nein) / e.n })).sort((a, b) => b.wert - a.wert || b.e.n - a.e.n);
+    // Verlauf nach Monaten
+    const monate = {};
+    for (const [, v] of eintraege) {
+      const m = (v.t || "").slice(0, 7);
+      if (!m) continue;
+      const e = (monate[m] ??= { ja: 0, nein: 0, offen: 0, n: 0 });
+      e[v.s]++; e.n++;
+    }
+    const monatName = (m) => new Date(`${m}-01T12:00:00`).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+    const geaendert = eintraege.filter(([, v]) => new Set((v.verlauf || []).map((x) => x.s)).size > 1);
+    const thesenZeile = ([k, v]) => {
+      const th = zustand.thesen[k];
+      const ziel = th.film ? `data-id="${th.film}"` : `data-zum-impuls="${text(th.impuls)}"`;
+      return `<li><button class="these-zeile" ${ziel}>
+        <span class="wahl-marke w-${v.s}">${WAHL[v.s]}</span>
+        <span class="these-text">${text(th.these)}</span>
+        <span class="leise">${text(zustand.denker[th.d]?.name ?? th.d)} · ${text(th.titel)}</span></button></li>`;
+    };
+    const gruppe = (s, titel) => {
+      const l = eintraege.filter(([, v]) => v.s === s).sort((a, b) => (b[1].t || "").localeCompare(a[1].t || ""));
+      return l.length ? `<details class="thesen"><summary>${titel} (${l.length})</summary><ul>${l.map(thesenZeile).join("")}</ul></details>` : "";
+    };
+    return `<div class="block profil">
+      <h2>Dein Denkerprofil</h2>
+      <p class="leise">${summe.n} Stellungnahmen: ${summe.ja} zugestimmt, ${summe.nein} widersprochen, ${summe.offen} unsicher</p>
+      ${balken(summe)}
+      <p class="leise legende"><span class="b-ja"></span>zugestimmt <span class="b-offen"></span>unsicher <span class="b-nein"></span>widersprochen</p>
+      ${folgen.length ? `<h3>Wem du folgst</h3><ul class="profil-liste">${folgen.map(zeile).join("")}</ul>` : ""}
+      ${gegen.length ? `<h3>Wem du widersprichst</h3><ul class="profil-liste">${gegen.map(zeile).join("")}</ul>` : ""}
+      ${offen.length ? `<h3>Wo du unsicher bist</h3><ul class="profil-liste">${offen.map(zeile).join("")}</ul>` : ""}
+      ${stroemungen.length ? `<h3>Strömungen</h3><ul class="profil-liste">${stroemungen.map((x) => `<li><div class="profil-zeile">
+          <span class="titel">${text(x.r)}</span><span class="leise">${x.e.ja} von ${x.e.n} zugestimmt</span>${balken(x.e)}</div></li>`).join("")}</ul>` : ""}
+      ${Object.keys(monate).length > 1 ? `<h3>Im Lauf der Zeit</h3><ul class="profil-liste">${Object.entries(monate).sort().map(([m, e]) => `<li><div class="profil-zeile">
+          <span class="titel">${monatName(m)}</span><span class="leise">${e.n} Stellungnahmen</span>${balken(e)}</div></li>`).join("")}</ul>` : ""}
+      ${geaendert.length ? `<h3>Meinung geändert</h3><ul class="profil-liste">${geaendert.map(([k, v]) => {
+          const th = zustand.thesen[k];
+          const weg = v.verlauf.map((x) => WAHL[x.s]).join(" → ");
+          return `<li><div class="profil-zeile"><span class="these-text">${text(th.these)}</span><span class="leise">${weg}</span></div></li>`;
+        }).join("")}</ul>` : ""}
+      <h3>Alle deine Thesen</h3>
+      ${gruppe("ja", "Zugestimmt")}${gruppe("nein", "Widersprochen")}${gruppe("offen", "Unsicher")}
+      <p class="leise hinweis">Die Thesen geben meist die Position des Denkers wieder, aber nicht in jedem Fall. Das Profil ist eine grobe Richtung, kein Urteil.</p>
+    </div>`;
+  }
+
+  function denkerZeichnen() {
+    const a = zustand.denkerAnsicht;
+    const knopf = (w, t) => `<button data-dansicht="${w}" class="${a === w ? "an" : ""}" aria-pressed="${a === w}">${t}</button>`;
+    $("#ansicht-denker").innerHTML = `
+      <div class="block"><h2>Denker</h2></div>
+      <div class="segmente">${knopf("zeitstrahl", "Zeitstrahl")}${knopf("liste", "Deine Denker")}${knopf("profil", "Dein Profil")}</div>
+      ${a === "zeitstrahl" ? zeitstrahlHtml() : a === "liste" ? listeHtml() : profilHtml()}`;
   }
 
   async function wunschKopieren() {
@@ -282,7 +457,69 @@
         <div class="knoepfe"><button class="knopf" data-denker="${e.d}">Über ${text(d.name)}</button></div>`;
     }
     const notizen = e.film ? notizenAbschnitt("film", e.film) : notizenAbschnitt("impuls", `${e.d}|${e.titel}`);
-    $("#ansicht-heute").innerHTML = `${kopf}<article class="impuls">${inhalt}<div class="impuls-notizen">${notizen}</div></article>`;
+    $("#ansicht-heute").innerHTML = `${kopf}<article class="impuls">${inhalt}<div class="impuls-notizen">${notizen}</div></article>${wiederHtml(nr)}`;
+  }
+
+  // Wiederbegegnung: jeden zweiten Tag eine ältere Notiz oder Stellungnahme zum erneuten Prüfen.
+  function wiederHtml(nr) {
+    const alt = (iso) => Date.now() - new Date(iso) >= 7 * 864e5;
+    const kandidaten = [
+      ...zustand.notizen.filter((n) => n.text?.trim() && alt(n.geaendert)).map((n) => ({ art: "notiz", t: n.geaendert, n })),
+      ...Object.entries(zustand.denken)
+        .filter(([k, v]) => v.s && v.t && zustand.thesen[k] && alt(v.t) && !(v.bestaetigt && !alt(v.bestaetigt)))
+        .map(([k, v]) => ({ art: "stellung", t: v.t, k, v })),
+    ].sort((a, b) => a.t.localeCompare(b.t));
+    const meldung = zustand.wiederMeldung;
+    if (meldung && meldung.nr === nr) {
+      return `<section class="wieder"><p class="art">Wiederbegegnung</p><p class="fliess">${text(meldung.text)}</p></section>`;
+    }
+    if (!kandidaten.length || nr % 2) return "";
+    const w = kandidaten[Math.floor(nr / 2) % kandidaten.length];
+    if (w.art === "notiz") {
+      const n = w.n;
+      const kurz = n.text.length > 280 ? `${n.text.slice(0, 280)}…` : n.text;
+      return `<section class="wieder">
+        <p class="art">Wiederbegegnung</p>
+        <p class="leise">${vorZeit(n.geaendert)} · ${text(bezugText(n.bezug))}</p>
+        <blockquote>${text(kurz)}</blockquote>
+        <p class="frage-zeile">Siehst du das heute noch so?</p>
+        <div class="knoepfe">
+          <button class="knopf" data-notiz="${n.id}">Notiz öffnen</button>
+          <button class="knopf" data-neu="${n.bezug.art}" data-neu-id="${text(n.bezug.id ?? "")}">Etwas ergänzen</button>
+        </div></section>`;
+    }
+    const th = zustand.thesen[w.k];
+    const verb = { ja: "zugestimmt", nein: "widersprochen", offen: "gegenüber warst du unsicher" }[w.v.s];
+    const satz = w.v.s === "offen" ? `Der These „${th.these}“ gegenüber warst du unsicher.` : `Du hast der These „${th.these}“ ${verb}.`;
+    const knopf = (s) => `<button class="knopf wahl${w.v.s === s ? " an" : ""}" data-wieder="${text(w.k)}" data-wahl="${s}" data-nr="${nr}">${WAHL[s]}</button>`;
+    return `<section class="wieder">
+      <p class="art">Wiederbegegnung</p>
+      <p class="leise">${vorZeit(w.v.t)} · ${text(zustand.denker[th.d]?.name ?? "")} · ${text(th.titel)}</p>
+      <p class="fliess">${text(satz)}</p>
+      <p class="frage-zeile">Und heute?</p>
+      <div class="wahlen">${knopf("ja")}${knopf("nein")}${knopf("offen")}</div></section>`;
+  }
+  function wiederAntworten(k, wahl, nr) {
+    const alt = zustand.denken[k]?.s;
+    if (wahl === alt) {
+      zustand.denken[k].bestaetigt = new Date().toISOString();
+      denkenSichern();
+      zustand.wiederMeldung = { nr, text: "Notiert: Du bleibst bei deiner Meinung." };
+    } else {
+      denkenSetzen(k, { s: wahl });
+      zustand.wiederMeldung = { nr, text: `Notiert: früher „${WAHL[alt]}“, heute „${WAHL[wahl]}“. Im Profil unter „Meinung geändert“.` };
+    }
+    heuteZeichnen();
+  }
+  // Springt auf der Heute-Seite zu dem Tag, an dem dieser Impuls zuletzt dran war.
+  function zumImpuls(schluessel) {
+    const n = zustand.vorrat.length;
+    const idx = zustand.vorrat.findIndex((e) => !e.film && `${e.d}|${e.titel}` === schluessel);
+    if (idx < 0) return;
+    const heute = tagNummer(0);
+    zustand.versatz = -((((heute - idx) % n) + n) % n);
+    heuteZeichnen();
+    ansichtZeigen("heute");
   }
 
   // ---- Live-Abgleich mit Letterboxd ----
@@ -471,7 +708,7 @@
     const melde = (t) => { $("#sicherung-meldung").textContent = t; };
     const name = `filmdenker-sicherung-${new Date().toISOString().slice(0, 10)}.json`;
     const datei = new File(
-      [JSON.stringify({ app: "filmdenker", version: 1, erstellt: new Date().toISOString(), notizen: zustand.notizen, wunsch: zustand.wunsch })],
+      [JSON.stringify({ app: "filmdenker", version: 1, erstellt: new Date().toISOString(), notizen: zustand.notizen, wunsch: zustand.wunsch, denken: zustand.denken })],
       name, { type: "application/json" }
     );
     if (navigator.canShare?.({ files: [datei] })) {
@@ -506,6 +743,14 @@
       console.error(fehler);
       notizenZeichnen();
       return melde(`Einlesen abgebrochen nach ${neu} Notizen. Vermutlich ist der Speicher voll.`);
+    }
+    if (daten.denken && typeof daten.denken === "object") {
+      for (const [k, v] of Object.entries(daten.denken)) {
+        const da = zustand.denken[k];
+        if (!da || (v.t && (!da.t || v.t > da.t))) zustand.denken[k] = v;
+      }
+      denkenSichern();
+      denkerZeichnen();
     }
     if (Array.isArray(daten.wunsch)) { zustand.wunsch = [...new Set([...zustand.wunsch, ...daten.wunsch])]; wunschSpeichern(); denkerZeichnen(); }
     notizenZeichnen();
@@ -563,6 +808,12 @@
         const zurueck = !imBlatt ? null : n.bezug.art === "film" ? () => filmOeffnen(n.bezug.id) : n.bezug.art === "denker" ? () => denkerOeffnen(n.bezug.id) : null;
         return notizBearbeiten(n, zurueck);
       }
+      const dansicht = e.target.closest("[data-dansicht]");
+      if (dansicht) { zustand.denkerAnsicht = dansicht.dataset.dansicht; return denkerZeichnen(); }
+      const wieder = e.target.closest("[data-wieder]");
+      if (wieder) return wiederAntworten(wieder.dataset.wieder, wieder.dataset.wahl, +wieder.dataset.nr);
+      const zumI = e.target.closest("[data-zum-impuls]");
+      if (zumI) return zumImpuls(zumI.dataset.zumImpuls);
       const stellung = e.target.closest("[data-stellung]");
       if (stellung) return denkenSetzen(stellung.closest("[data-denken]").dataset.denken, { s: stellung.dataset.stellung });
       const weiter = e.target.closest("[data-weiter]");
@@ -580,13 +831,16 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") schliessen(); });
     document.querySelector(".leiste").addEventListener("click", (e) => {
       const b = e.target.closest("[data-ziel]");
-      if (!b) return;
-      document.querySelectorAll(".leiste button").forEach((x) => x.classList.toggle("an", x === b));
-      document.querySelectorAll(".ansicht").forEach((a) => a.classList.toggle("aktiv", a.id === `ansicht-${b.dataset.ziel}`));
-      $("#zaehler").hidden = b.dataset.ziel !== "filme";
-      window.scrollTo(0, 0);
+      if (b) ansichtZeigen(b.dataset.ziel);
     });
     new IntersectionObserver((e) => { if (e[0].isIntersecting) mehr(); }, { rootMargin: "600px" }).observe($("#nachladen"));
+  }
+
+  function ansichtZeigen(ziel) {
+    document.querySelectorAll(".leiste button").forEach((x) => x.classList.toggle("an", x.dataset.ziel === ziel));
+    document.querySelectorAll(".ansicht").forEach((a) => a.classList.toggle("aktiv", a.id === `ansicht-${ziel}`));
+    $("#zaehler").hidden = ziel !== "filme";
+    window.scrollTo(0, 0);
   }
 
   async function start() {
@@ -594,9 +848,11 @@
     wunschLaden();
     denkenLaden();
     try {
-      const [daten, denker, impulse, vertiefung] = await Promise.all(
-        ["data/filme.json", "data/denker.json", "data/impulse.json", "data/vertiefung.json"].map(async (u) => (await fetch(u)).json())
-      );
+      const [daten, denker, impulse, vertiefung, zeit] = await Promise.all([
+        ...["data/filme.json", "data/denker.json", "data/impulse.json", "data/vertiefung.json"].map(async (u) => (await fetch(u)).json()),
+        fetch("data/zeitstrahl.json").then((r) => r.json()).catch(() => ({ epochen: [], denker: {} })),
+      ]);
+      zustand.zeit = zeit;
       zustand.filme = daten.filme;
       zustand.filme.forEach(verzeichnen);
       try { feedEinarbeiten(JSON.parse(localStorage.getItem(FEED_SCHLUESSEL))?.filme ?? []); } catch { /* kein gemerkter Feed */ }
@@ -604,6 +860,7 @@
       zustand.links = denker.verknuepfungen;
       for (const [id, v] of Object.entries(vertiefung)) if (zustand.links[id]) Object.assign(zustand.links[id], v);
       zustand.vorrat = vorratBauen(impulse.impulse);
+      thesenBauen(impulse.impulse);
       try {
         zustand.notizen = await Speicher.alle();
         navigator.storage?.persist?.().catch(() => {});

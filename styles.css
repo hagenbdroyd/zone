@@ -180,3 +180,57 @@ label.knopf { cursor: pointer; margin-top: 12px; }
 .stimme { margin-top: 14px; padding-left: 14px; border-left: 2px solid var(--akzent); font-size: 16px; line-height: 1.55; }
 .stimme span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--leise); margin-bottom: 4px; }
 .knopf.weiter, .impuls .knopf.weiter { margin-top: 2px; }
+
+/* Denker-Bereich: Umschalter */
+.segmente { display: flex; gap: 4px; margin: 10px 16px 4px; padding: 4px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; }
+.segmente button { flex: 1; padding: 8px 4px; border: 0; border-radius: 9px; background: none; color: var(--leise); font-size: 14px; }
+.segmente button.an { background: var(--flaeche-2); color: var(--text); font-weight: 600; }
+.rand { padding: 10px 16px 0; }
+
+/* Zeitstrahl */
+.zeitstrahl { padding: 4px 16px 24px; }
+.epoche { font-family: var(--serif); font-weight: 500; font-size: 21px; color: var(--akzent); margin: 26px 0 10px; }
+.epoche span { display: block; font-family: var(--sans); font-size: 13px; color: var(--leise); margin-top: 2px; }
+.strahl { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--linie); }
+.strahl li { position: relative; padding: 0 0 16px 4px; }
+.strahl li::before { content: ""; position: absolute; left: -25px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--akzent); border: 2px solid var(--grund); }
+.strahl li.ohne::before { background: var(--leise); }
+.strahl-name { display: grid; gap: 1px; width: 100%; text-align: left; background: none; border: 0; padding: 2px 0; }
+.strahl-name .titel { font-family: var(--serif); font-size: 18px; }
+.strahl li.ohne .titel { color: var(--leise); }
+.antwort { margin: 4px 0 0; font-size: 13px; color: var(--leise); }
+.antwort button { background: none; border: 0; padding: 0; color: var(--akzent); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Im Gespräch */
+.gespraech { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 6px; }
+.blatt .gespraech li { display: block; padding: 0; border: 0; }
+.denker-kopf.klein .denker-name { font-size: 17px; }
+.unter { margin: 10px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+
+/* Profil */
+.balken { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--flaeche-2); margin-top: 6px; }
+.b-ja { background: var(--akzent); }
+.b-offen { background: #6f6659; }
+.b-nein { background: #a4574a; }
+.legende { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; font-size: 12px; }
+.legende span { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: -6px; }
+.profil h3 { font-family: var(--serif); font-weight: 500; font-size: 19px; color: var(--akzent); margin: 24px 0 8px; }
+.profil-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.profil-zeile { display: grid; gap: 2px; width: 100%; text-align: left; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 12px 14px; }
+.profil-zeile .titel { font-family: var(--serif); font-size: 17px; }
+.these-text { font-family: var(--serif); font-size: 16px; line-height: 1.4; }
+.thesen { margin-top: 8px; border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche); }
+.thesen summary { padding: 12px 14px; cursor: pointer; font-weight: 600; }
+.thesen ul { list-style: none; margin: 0; padding: 0 10px 10px; display: grid; gap: 6px; }
+.these-zeile { display: grid; gap: 4px; width: 100%; text-align: left; background: var(--flaeche-2); border: 0; border-radius: 10px; padding: 10px 12px; }
+.wahl-marke { justify-self: start; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 1px 6px; border-radius: 4px; }
+.w-ja { background: var(--akzent); color: #17130a; }
+.w-offen { background: #6f6659; color: var(--text); }
+.w-nein { background: #a4574a; color: var(--text); }
+
+/* Wiederbegegnung */
+.wieder { margin: 0 16px 28px; padding: 18px 20px; border: 1px dashed var(--akzent); border-radius: 18px; }
+.wieder .art { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--akzent); }
+.wieder blockquote { margin: 14px 0; padding-left: 14px; border-left: 2px solid var(--akzent); font-family: var(--serif); font-size: 17px; white-space: pre-wrap; }
+.frage-zeile { font-family: var(--serif); font-size: 18px; margin: 12px 0 10px; }
+.wieder .knopf { margin-top: 0; background: none; }

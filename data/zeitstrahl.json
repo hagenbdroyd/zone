@@ -1,0 +1,769 @@
+{
+ "epochen": [
+  "Antike",
+  "Rom und Spätantike",
+  "Mittelalter",
+  "Renaissance und Barock",
+  "Aufklärung",
+  "19. Jahrhundert",
+  "Aufbruch der Moderne",
+  "Nach dem Krieg",
+  "Spätmoderne und Gegenwart"
+ ],
+ "denker": {
+  "laotse": {
+   "epoche": 0,
+   "von": -570,
+   "bis": null,
+   "richtung": "Daoismus",
+   "bezug": []
+  },
+  "heraklit": {
+   "epoche": 0,
+   "von": -520,
+   "bis": -460,
+   "richtung": "Vorsokratiker",
+   "bezug": []
+  },
+  "sokrates": {
+   "epoche": 0,
+   "von": -469,
+   "bis": -399,
+   "richtung": "Klassische Griechen",
+   "bezug": []
+  },
+  "platon": {
+   "epoche": 0,
+   "von": -428,
+   "bis": -348,
+   "richtung": "Klassische Griechen",
+   "bezug": [
+    [
+     "sokrates",
+     "Schüler, lässt ihn in fast allen Dialogen sprechen"
+    ],
+    [
+     "heraklit",
+     "übernimmt den ewigen Wandel für die sichtbare Welt"
+    ]
+   ]
+  },
+  "aristoteles": {
+   "epoche": 0,
+   "von": -384,
+   "bis": -322,
+   "richtung": "Klassische Griechen",
+   "bezug": [
+    [
+     "platon",
+     "Schüler, holt die Ideen vom Himmel in die Dinge"
+    ]
+   ]
+  },
+  "epikur": {
+   "epoche": 0,
+   "von": -341,
+   "bis": -270,
+   "richtung": "Epikureismus",
+   "bezug": []
+  },
+  "seneca": {
+   "epoche": 1,
+   "von": -4,
+   "bis": 65,
+   "richtung": "Stoa",
+   "bezug": [
+    [
+     "epikur",
+     "zitiert ihn in seinen Briefen gern, obwohl er einer anderen Schule angehört"
+    ]
+   ]
+  },
+  "epiktet": {
+   "epoche": 1,
+   "von": 50,
+   "bis": 138,
+   "richtung": "Stoa",
+   "bezug": [
+    [
+     "sokrates",
+     "sein großes Vorbild für ein Leben nach der eigenen Einsicht"
+    ]
+   ]
+  },
+  "marcaurel": {
+   "epoche": 1,
+   "von": 121,
+   "bis": 180,
+   "richtung": "Stoa",
+   "bezug": [
+    [
+     "epiktet",
+     "dankt seinem Lehrer, dass er ihm Epiktets Gespräche gab"
+    ]
+   ]
+  },
+  "augustinus": {
+   "epoche": 1,
+   "von": 354,
+   "bis": 430,
+   "richtung": "Christliche Philosophie",
+   "bezug": [
+    [
+     "platon",
+     "findet über die Platoniker den Weg zum Glauben"
+    ]
+   ]
+  },
+  "thomas": {
+   "epoche": 2,
+   "von": 1225,
+   "bis": 1274,
+   "richtung": "Scholastik",
+   "bezug": [
+    [
+     "aristoteles",
+     "nennt ihn nur „den Philosophen“ und verbindet ihn mit dem Glauben"
+    ],
+    [
+     "augustinus",
+     "seine wichtigste christliche Autorität"
+    ]
+   ]
+  },
+  "machiavelli": {
+   "epoche": 3,
+   "von": 1469,
+   "bis": 1527,
+   "richtung": "Politische Philosophie",
+   "bezug": []
+  },
+  "montaigne": {
+   "epoche": 3,
+   "von": 1533,
+   "bis": 1592,
+   "richtung": "Skepsis",
+   "bezug": [
+    [
+     "seneca",
+     "liest ihn ständig und zitiert ihn auf fast jeder Seite"
+    ],
+    [
+     "sokrates",
+     "nimmt sein Nichtwissen als Lebenshaltung"
+    ]
+   ]
+  },
+  "hobbes": {
+   "epoche": 3,
+   "von": 1588,
+   "bis": 1679,
+   "richtung": "Politische Philosophie",
+   "bezug": [
+    [
+     "descartes",
+     "schreibt Einwände gegen seine Meditationen"
+    ]
+   ]
+  },
+  "descartes": {
+   "epoche": 3,
+   "von": 1596,
+   "bis": 1650,
+   "richtung": "Rationalismus",
+   "bezug": [
+    [
+     "montaigne",
+     "will den Zweifel, den Montaigne lebte, ein für alle Mal beenden"
+    ]
+   ]
+  },
+  "pascal": {
+   "epoche": 3,
+   "von": 1623,
+   "bis": 1662,
+   "richtung": "Christliche Philosophie",
+   "bezug": [
+    [
+     "descartes",
+     "nennt ihn „unnütz und unsicher“"
+    ],
+    [
+     "montaigne",
+     "liest ihn genau und streitet mit ihm"
+    ]
+   ]
+  },
+  "spinoza": {
+   "epoche": 3,
+   "von": 1632,
+   "bis": 1677,
+   "richtung": "Rationalismus",
+   "bezug": [
+    [
+     "descartes",
+     "geht von ihm aus und hebt die Trennung von Geist und Körper auf"
+    ]
+   ]
+  },
+  "locke": {
+   "epoche": 3,
+   "von": 1632,
+   "bis": 1704,
+   "richtung": "Empirismus",
+   "bezug": [
+    [
+     "descartes",
+     "bestreitet, dass es angeborene Ideen gibt"
+    ]
+   ]
+  },
+  "hume": {
+   "epoche": 4,
+   "von": 1711,
+   "bis": 1776,
+   "richtung": "Empirismus",
+   "bezug": [
+    [
+     "locke",
+     "denkt seinen Empirismus bis zum unbequemen Ende"
+    ]
+   ]
+  },
+  "rousseau": {
+   "epoche": 4,
+   "von": 1712,
+   "bis": 1778,
+   "richtung": "Aufklärung",
+   "bezug": [
+    [
+     "hobbes",
+     "bestreitet, dass der Mensch von Natur aus des Menschen Wolf ist"
+    ]
+   ]
+  },
+  "kant": {
+   "epoche": 4,
+   "von": 1724,
+   "bis": 1804,
+   "richtung": "Aufklärung",
+   "bezug": [
+    [
+     "hume",
+     "weckt ihn aus dem „dogmatischen Schlummer“"
+    ],
+    [
+     "rousseau",
+     "lehrt ihn, die Menschen zu achten"
+    ]
+   ]
+  },
+  "hegel": {
+   "epoche": 5,
+   "von": 1770,
+   "bis": 1831,
+   "richtung": "Deutscher Idealismus",
+   "bezug": [
+    [
+     "kant",
+     "will die Grenzen überwinden, die Kant dem Erkennen gezogen hat"
+    ]
+   ]
+  },
+  "schopenhauer": {
+   "epoche": 5,
+   "von": 1788,
+   "bis": 1860,
+   "richtung": "Pessimismus",
+   "bezug": [
+    [
+     "kant",
+     "nimmt ihn als Ausgangspunkt"
+    ],
+    [
+     "hegel",
+     "sein verhasster Rivale, den er einen Scharlatan nennt"
+    ]
+   ]
+  },
+  "feuerbach": {
+   "epoche": 5,
+   "von": 1804,
+   "bis": 1872,
+   "richtung": "Junghegelianer",
+   "bezug": [
+    [
+     "hegel",
+     "Schüler, der den Geist in den Menschen zurückholt"
+    ]
+   ]
+  },
+  "kierkegaard": {
+   "epoche": 5,
+   "von": 1813,
+   "bis": 1855,
+   "richtung": "Existenzphilosophie",
+   "bezug": [
+    [
+     "hegel",
+     "spottet über das System, in dem der Einzelne verschwindet"
+    ],
+    [
+     "sokrates",
+     "Vorbild für das indirekte Fragen"
+    ]
+   ]
+  },
+  "marx": {
+   "epoche": 5,
+   "von": 1818,
+   "bis": 1883,
+   "richtung": "Materialismus",
+   "bezug": [
+    [
+     "hegel",
+     "stellt seine Dialektik vom Kopf auf die Füße"
+    ],
+    [
+     "feuerbach",
+     "kritisiert ihn in den Thesen über Feuerbach"
+    ]
+   ]
+  },
+  "dostojewski": {
+   "epoche": 5,
+   "von": 1821,
+   "bis": 1881,
+   "richtung": "Literatur",
+   "bezug": []
+  },
+  "nietzsche": {
+   "epoche": 5,
+   "von": 1844,
+   "bis": 1900,
+   "richtung": "Lebensphilosophie",
+   "bezug": [
+    [
+     "schopenhauer",
+     "sein „Erzieher“, von dem er sich später abwendet"
+    ],
+    [
+     "sokrates",
+     "wirft ihm vor, das tragische Denken zerstört zu haben"
+    ],
+    [
+     "dostojewski",
+     "nennt ihn den einzigen Psychologen, von dem er etwas lernen konnte"
+    ]
+   ]
+  },
+  "freud": {
+   "epoche": 6,
+   "von": 1856,
+   "bis": 1939,
+   "richtung": "Psychoanalyse",
+   "bezug": [
+    [
+     "schopenhauer",
+     "erkennt in ihm einen Vorläufer der Lehre von der Verdrängung"
+    ],
+    [
+     "dostojewski",
+     "schreibt über ihn und die Vatertötung"
+    ]
+   ]
+  },
+  "jung": {
+   "epoche": 6,
+   "von": 1875,
+   "bis": 1961,
+   "richtung": "Tiefenpsychologie",
+   "bezug": [
+    [
+     "freud",
+     "sein Kronprinz, bricht 1913 mit ihm"
+    ]
+   ]
+  },
+  "buber": {
+   "epoche": 6,
+   "von": 1878,
+   "bis": 1965,
+   "richtung": "Dialogphilosophie",
+   "bezug": [
+    [
+     "kierkegaard",
+     "übernimmt den Einzelnen und holt ihn ins Gespräch"
+    ]
+   ]
+  },
+  "jaspers": {
+   "epoche": 6,
+   "von": 1883,
+   "bis": 1969,
+   "richtung": "Existenzphilosophie",
+   "bezug": [
+    [
+     "kierkegaard",
+     "neben Nietzsche sein wichtigster Anreger"
+    ],
+    [
+     "nietzsche",
+     "neben Kierkegaard sein wichtigster Anreger"
+    ]
+   ]
+  },
+  "heidegger": {
+   "epoche": 6,
+   "von": 1889,
+   "bis": 1976,
+   "richtung": "Existenzphilosophie",
+   "bezug": [
+    [
+     "kierkegaard",
+     "übernimmt Angst und Entscheidung"
+    ],
+    [
+     "aristoteles",
+     "liest ihn ein Leben lang neu"
+    ]
+   ]
+  },
+  "wittgenstein": {
+   "epoche": 6,
+   "von": 1889,
+   "bis": 1951,
+   "richtung": "Sprachphilosophie",
+   "bezug": [
+    [
+     "augustinus",
+     "beginnt seine Philosophischen Untersuchungen mit einem Zitat von ihm"
+    ],
+    [
+     "schopenhauer",
+     "las ihn als junger Mann"
+    ]
+   ]
+  },
+  "benjamin": {
+   "epoche": 6,
+   "von": 1892,
+   "bis": 1940,
+   "richtung": "Kritische Theorie",
+   "bezug": [
+    [
+     "marx",
+     "verbindet ihn mit jüdischer Messiaserwartung"
+    ]
+   ]
+  },
+  "weil": {
+   "epoche": 6,
+   "von": 1909,
+   "bis": 1943,
+   "richtung": "Mystik",
+   "bezug": [
+    [
+     "platon",
+     "liest ihn als Mystiker"
+    ]
+   ]
+  },
+  "marcuse": {
+   "epoche": 7,
+   "von": 1898,
+   "bis": 1979,
+   "richtung": "Kritische Theorie",
+   "bezug": [
+    [
+     "heidegger",
+     "Assistent bei ihm, bricht nach 1933"
+    ],
+    [
+     "freud",
+     "verbindet seine Triebtheorie mit Gesellschaftskritik"
+    ]
+   ]
+  },
+  "anders": {
+   "epoche": 7,
+   "von": 1902,
+   "bis": 1992,
+   "richtung": "Technikphilosophie",
+   "bezug": [
+    [
+     "heidegger",
+     "Schüler und scharfer Kritiker"
+    ]
+   ]
+  },
+  "adorno": {
+   "epoche": 7,
+   "von": 1903,
+   "bis": 1969,
+   "richtung": "Kritische Theorie",
+   "bezug": [
+    [
+     "benjamin",
+     "Freund, gibt nach dem Krieg seine Schriften heraus"
+    ],
+    [
+     "hegel",
+     "wendet seine Dialektik ins Negative"
+    ]
+   ]
+  },
+  "jonas": {
+   "epoche": 7,
+   "von": 1903,
+   "bis": 1993,
+   "richtung": "Verantwortungsethik",
+   "bezug": [
+    [
+     "heidegger",
+     "Schüler, wendet sich nach 1933 ab"
+    ],
+    [
+     "kant",
+     "formuliert seinen Imperativ für das Technikzeitalter neu"
+    ]
+   ]
+  },
+  "sartre": {
+   "epoche": 7,
+   "von": 1905,
+   "bis": 1980,
+   "richtung": "Existenzialismus",
+   "bezug": [
+    [
+     "heidegger",
+     "baut auf Sein und Zeit auf"
+    ]
+   ]
+  },
+  "frankl": {
+   "epoche": 7,
+   "von": 1905,
+   "bis": 1997,
+   "richtung": "Existenzanalyse",
+   "bezug": [
+    [
+     "freud",
+     "setzt gegen den Willen zur Lust den Willen zum Sinn"
+    ],
+    [
+     "nietzsche",
+     "zitiert sein Wort vom Warum und Wie"
+    ]
+   ]
+  },
+  "arendt": {
+   "epoche": 7,
+   "von": 1906,
+   "bis": 1975,
+   "richtung": "Politische Philosophie",
+   "bezug": [
+    [
+     "heidegger",
+     "Studentin und Geliebte, später kritische Freundin"
+    ],
+    [
+     "jaspers",
+     "promoviert bei ihm, lebenslanger Briefwechsel"
+    ],
+    [
+     "augustinus",
+     "schreibt ihre Doktorarbeit über seinen Liebesbegriff"
+    ]
+   ]
+  },
+  "levinas": {
+   "epoche": 7,
+   "von": 1906,
+   "bis": 1995,
+   "richtung": "Ethik des Anderen",
+   "bezug": [
+    [
+     "heidegger",
+     "lernt bei ihm und setzt dann die Ethik vor das Sein"
+    ],
+    [
+     "buber",
+     "teilt das Du, streitet über die Gegenseitigkeit"
+    ]
+   ]
+  },
+  "beauvoir": {
+   "epoche": 7,
+   "von": 1908,
+   "bis": 1986,
+   "richtung": "Existenzialismus",
+   "bezug": [
+    [
+     "sartre",
+     "Lebensgefährtin, wendet seine Freiheit auf die Lage der Frauen an"
+    ],
+    [
+     "hegel",
+     "nutzt Herr und Knecht für das Verhältnis der Geschlechter"
+    ]
+   ]
+  },
+  "merleau": {
+   "epoche": 7,
+   "von": 1908,
+   "bis": 1961,
+   "richtung": "Phänomenologie",
+   "bezug": [
+    [
+     "descartes",
+     "widerspricht der Trennung von Geist und Leib"
+    ],
+    [
+     "sartre",
+     "Freund und Mitherausgeber, später Bruch"
+    ]
+   ]
+  },
+  "camus": {
+   "epoche": 7,
+   "von": 1913,
+   "bis": 1960,
+   "richtung": "Absurdismus",
+   "bezug": [
+    [
+     "kierkegaard",
+     "wirft ihm den Sprung in den Glauben vor"
+    ],
+    [
+     "dostojewski",
+     "bringt Die Dämonen auf die Bühne"
+    ],
+    [
+     "sartre",
+     "Freund, 1952 öffentlicher Bruch"
+    ]
+   ]
+  },
+  "fanon": {
+   "epoche": 7,
+   "von": 1925,
+   "bis": 1961,
+   "richtung": "Postkolonialismus",
+   "bezug": [
+    [
+     "hegel",
+     "liest Herr und Knecht als koloniales Verhältnis"
+    ],
+    [
+     "sartre",
+     "der ihm das Vorwort zu „Die Verdammten dieser Erde“ schreibt"
+    ]
+   ]
+  },
+  "tarkowski": {
+   "epoche": 7,
+   "von": 1932,
+   "bis": 1986,
+   "richtung": "Film",
+   "bezug": [
+    [
+     "dostojewski",
+     "wollte den Idioten verfilmen"
+    ]
+   ]
+  },
+  "girard": {
+   "epoche": 8,
+   "von": 1923,
+   "bis": 2015,
+   "richtung": "Kulturanthropologie",
+   "bezug": [
+    [
+     "dostojewski",
+     "findet in seinen Romanen das nachahmende Begehren"
+    ]
+   ]
+  },
+  "foucault": {
+   "epoche": 8,
+   "von": 1926,
+   "bis": 1984,
+   "richtung": "Poststrukturalismus",
+   "bezug": [
+    [
+     "nietzsche",
+     "übernimmt von ihm die Genealogie"
+    ]
+   ]
+  },
+  "baudrillard": {
+   "epoche": 8,
+   "von": 1929,
+   "bis": 2007,
+   "richtung": "Medientheorie",
+   "bezug": [
+    [
+     "debord",
+     "treibt das Spektakel weiter bis zur Simulation"
+    ]
+   ]
+  },
+  "debord": {
+   "epoche": 8,
+   "von": 1931,
+   "bis": 1994,
+   "richtung": "Situationismus",
+   "bezug": [
+    [
+     "marx",
+     "überträgt den Warenfetisch auf die Bilder"
+    ]
+   ]
+  },
+  "nozick": {
+   "epoche": 8,
+   "von": 1938,
+   "bis": 2002,
+   "richtung": "Analytische Philosophie",
+   "bezug": [
+    [
+     "locke",
+     "baut auf seinen Eigentumsrechten auf"
+    ]
+   ]
+  },
+  "parfit": {
+   "epoche": 8,
+   "von": 1942,
+   "bis": 2017,
+   "richtung": "Analytische Philosophie",
+   "bezug": [
+    [
+     "locke",
+     "setzt seine Gedächtnistheorie der Person fort"
+    ],
+    [
+     "hume",
+     "teilt seinen Befund vom Ich als Bündel"
+    ]
+   ]
+  },
+  "han": {
+   "epoche": 8,
+   "von": 1959,
+   "bis": null,
+   "richtung": "Kulturkritik",
+   "bezug": [
+    [
+     "foucault",
+     "löst seine Disziplinargesellschaft durch die Leistungsgesellschaft ab"
+    ],
+    [
+     "heidegger",
+     "promoviert über ihn"
+    ]
+   ]
+  }
+ }
+}
