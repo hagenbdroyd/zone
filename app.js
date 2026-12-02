@@ -65,7 +65,7 @@
     const q = normal(zustand.suche.trim());
     const istLiebling = zustand.filter === "liebling" && zustand.sortierung === "zuletzt";
     zustand.treffer = zustand.filme
-      .filter(filter[zustand.filter])
+      .filter(filter[zustand.filter] ?? filter.alle)
       .filter((f) => !q || f.such.includes(q))
       .filter((f) => !zustand.jahrzehnt || (f.jahr && Math.floor(f.jahr / 10) * 10 === +zustand.jahrzehnt))
       .sort(istLiebling ? (a, b) => a.liebling - b.liebling : ordnung[zustand.sortierung]);

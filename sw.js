@@ -1,6 +1,6 @@
 // Macht die App offline nutzbar: Erst das Netz fragen (damit Updates sofort ankommen),
 // bei fehlender Verbindung die zuletzt geladene Fassung zeigen.
-const LAGER = "zone-v12";
+const LAGER = "zone-v13";
 const DATEIEN = [
   "./", "index.html", "styles.css", "app.js", "speicher.js", "config.js", "manifest.webmanifest",
   "data/filme.json", "data/denker.json", "data/impulse.json", "data/vertiefung.json", "data/zeitstrahl.json", "data/portraets.json", "data/watchlist.json",
@@ -24,7 +24,8 @@ self.addEventListener("fetch", (e) => {
   // Nur eigene Dateien; der Letterboxd-Abgleich läuft immer direkt übers Netz.
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    // no-cache: beim Server nachfragen, damit Startseite und Skripte nie aus verschiedenen Versionen stammen.
+    fetch(e.request, { cache: "no-cache" })
       .then((antwort) => {
         if (antwort.ok) {
           const kopie = antwort.clone();
