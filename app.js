@@ -3,7 +3,7 @@
   const WUNSCH_SCHLUESSEL = "filmdenker.wunschliste";
   const $ = (s) => document.querySelector(s);
   const zustand = {
-    filme: [], nachId: {}, denker: {}, links: {}, wunsch: [], stoff: {}, denken: {}, zeit: { epochen: [], denker: {} }, thesen: {}, portraets: {}, gelesen: {}, watchlist: { themen: {}, filme: {} }, wl: { thema: "", stimmung: "", zufall: null }, denkerAnsicht: "zeitstrahl", wiederMeldung: null,
+    filme: [], nachId: {}, denker: {}, links: {}, wunsch: [], stoff: {}, denken: {}, zeit: { epochen: [], denker: {} }, thesen: {}, portraets: {}, gelesen: {}, watchlist: { themen: {}, filme: {} }, wl: { thema: "", stimmung: "", zufall: null }, regie: { bergman: [], tarkowski: [] }, denkerAnsicht: "zeitstrahl", wiederMeldung: null,
     vorrat: [], versatz: 0, notizen: [], entwurf: null, notizSuche: "",
     treffer: [], gezeigt: 0, filter: "alle", suche: "", sortierung: "zuletzt", jahrzehnt: "",
   };
@@ -535,7 +535,8 @@
         <div class="knoepfe"><button class="knopf" data-denker="${e.d}">Über ${text(d.name)}</button></div>`;
     }
     const notizen = e.film ? notizenAbschnitt("film", e.film) : notizenAbschnitt("impuls", `${e.d}|${e.titel}`);
-    $("#ansicht-heute").innerHTML = `${kopf}<article class="impuls">${inhalt}<div class="impuls-notizen">${notizen}</div></article>${wiederHtml(nr)}`;
+    const banner = rueckblickZeit() ? `<button class="rb-banner" data-rueckblick><span class="art">Jahresrückblick</span><span class="titel">Dein Jahr ${rueckblickJahr()} in Filmen und Gedanken</span></button>` : "";
+    $("#ansicht-heute").innerHTML = `${banner}${kopf}<article class="impuls">${inhalt}<div class="impuls-notizen">${notizen}</div></article>${wiederHtml(nr)}`;
   }
 
   // Wiederbegegnung: jeden zweiten Tag eine ältere Notiz oder Stellungnahme zum erneuten Prüfen.
@@ -676,6 +677,115 @@
     zustand.wl.zufall = wahl;
     watchlistZeichnen();
     $("#watchlist .wl-liste")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---- Jahresrückblick ----
+  const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  // Im Dezember das laufende Jahr, im Januar das vergangene.
+  const rueckblickJahr = () => { const h = new Date(); return h.getMonth() === 0 ? h.getFullYear() - 1 : h.getFullYear(); };
+  const rueckblickZeit = () => [0, 11].includes(new Date().getMonth());
+  function rueckblickDaten(J) {
+    const jahr = String(J);
+    // Tage mit mehr als zehn Einträgen sind fast sicher Nachträge älterer Filme und zählen nicht mit.
+    const NACHTRAG = 10;
+    const echteEintraege = (j) => {
+      const alle = zustand.filme.flatMap((f) => f.gesehen.filter((g) => g.datum.startsWith(j)).map((g) => ({ f, g })));
+      const proTag = {};
+      for (const e of alle) proTag[e.g.datum] = (proTag[e.g.datum] || 0) + 1;
+      const nachtraege = Object.entries(proTag).filter(([, n]) => n > NACHTRAG).sort();
+      return { E: alle.filter((e) => proTag[e.g.datum] <= NACHTRAG), nachtraege };
+    };
+    const { E, nachtraege } = echteEintraege(jahr);
+    const vorjahr = echteEintraege(String(J - 1)).E.length;
+    const filme = [...new Set(E.map((e) => e.f))];
+    const erstmals = E.filter((e) => !e.g.wieder && e.f.gesehen[0].datum === e.g.datum).length;
+    const monate = Array(12).fill(0);
+    for (const e of E) monate[+e.g.datum.slice(5, 7) - 1]++;
+    const tage = {};
+    for (const e of E) tage[e.g.datum] = (tage[e.g.datum] || 0) + 1;
+    const tageSortiert = Object.keys(tage).sort();
+    let serie = 0, lauf = 0, vorher = null;
+    for (const t of tageSortiert) {
+      lauf = vorher && (new Date(t) - new Date(vorher)) === 864e5 ? lauf + 1 : 1;
+      serie = Math.max(serie, lauf); vorher = t;
+    }
+    const vollsterTag = Object.entries(tage).sort((a, b) => b[1] - a[1])[0];
+    const wertungen = E.map((e) => e.g.wertung).filter((w) => w != null);
+    const verteilung = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map((w) => wertungen.filter((x) => x === w).length);
+    const besteWertung = (f) => Math.max(...E.filter((e) => e.f === f).map((e) => e.g.wertung ?? f.wertung ?? 0));
+    const top = [...filme].sort((a, b) => besteWertung(b) - besteWertung(a) || (a.liebling ?? 99) - (b.liebling ?? 99) || b.zuletzt.localeCompare(a.zuletzt)).slice(0, 5);
+    const jahrzehnte = {};
+    for (const f of filme) if (f.jahr) jahrzehnte[Math.floor(f.jahr / 10) * 10] = (jahrzehnte[Math.floor(f.jahr / 10) * 10] || 0) + 1;
+    const aeltester = filme.filter((f) => f.jahr).sort((a, b) => a.jahr - b.jahr)[0];
+    const denkerZahl = {};
+    for (const f of filme) { const v = linkVon(f); if (v) denkerZahl[v.d] = (denkerZahl[v.d] || 0) + 1; }
+    const regie = (liste) => filme.filter((f) => liste.includes(f.alias) || liste.includes(f.id));
+    const imJahr = (iso) => (iso || "").startsWith(jahr);
+    const stellungen = Object.entries(zustand.denken).filter(([k, v]) => v.s && imJahr(v.t) && zustand.thesen[k]);
+    const notizen = zustand.notizen.filter((n) => imJahr(n.erstellt ?? n.geaendert));
+    const laengste = [...notizen].filter((n) => n.text?.trim()).sort((a, b) => b.text.length - a.text.length)[0];
+    return {
+      J, E, nachtraege, vorjahr, filme, erstmals, monate, serie, vollsterTag, wertungen, verteilung, top, besteWertung, jahrzehnte, aeltester,
+      denker: Object.entries(denkerZahl).sort((a, b) => b[1] - a[1]).slice(0, 3),
+      bergman: regie(zustand.regie.bergman), tarkowski: regie(zustand.regie.tarkowski),
+      stellungen, je: stellungenJeDenker(), gelesen: Object.values(zustand.gelesen).filter(imJahr).length, notizen, laengste,
+    };
+  }
+  function rueckblickOeffnen() {
+    const r = rueckblickDaten(rueckblickJahr());
+    const seiten = [];
+    const seite = (art, inhalt) => seiten.push(`<section class="rb-seite"><p class="rb-art">${art}</p>${inhalt}</section>`);
+    const zahl = (n) => n.toLocaleString("de-DE");
+    seite(`Dein Jahr ${r.J}`, `<h2 class="rb-gross">${zahl(r.E.length)}</h2><p class="rb-unter">Filme hast du ${r.J} ins Tagebuch geschrieben.</p>
+      <p class="fliess">${zahl(r.erstmals)} davon zum ersten Mal, ${zahl(r.E.length - r.erstmals)} wiedergesehen. ${r.vorjahr ? `Im Jahr davor waren es ${zahl(r.vorjahr)}.` : ""}</p>
+      ${r.nachtraege.length ? `<p class="leise">Nicht mitgezählt: ${r.nachtraege.map(([d, n]) => `${n} Einträge vom ${datum(d)}`).join(", ")}. Das waren wohl Nachträge älterer Filme. Tage mit mehr als zehn Einträgen lasse ich auch beim Vorjahr weg.</p>` : ""}
+      ${rueckblickZeit() && new Date().getMonth() === 11 ? `<p class="leise">Stand heute; bis Silvester zählt jeder neue Eintrag mit.</p>` : ""}
+      <p class="leise rb-hinweis">Wische nach links.</p>`);
+    const maxM = Math.max(...r.monate, 1), besterM = r.monate.indexOf(Math.max(...r.monate));
+    seite("Dein Kalender", `<h2>${MONATE[besterM]}</h2><p class="rb-unter">war dein Kinomonat: ${r.monate[besterM]} Filme.</p>
+      <div class="rb-saeulen">${r.monate.map((n, i) => `<div><span style="height:${Math.round(n / maxM * 100)}%"></span><small>${MONATE[i].slice(0, 1)}</small></div>`).join("")}</div>
+      <p class="fliess">${r.serie > 1 ? `Deine längste Serie: ${r.serie} Tage hintereinander mit mindestens einem Film.` : ""}${r.vollsterTag && r.vollsterTag[1] > 1 ? ` Am ${datum(r.vollsterTag[0])} waren es sogar ${r.vollsterTag[1]} an einem Tag.` : ""}</p>`);
+    if (r.wertungen.length) {
+      const schnitt = r.wertungen.reduce((a, b) => a + b, 0) / r.wertungen.length, maxV = Math.max(...r.verteilung, 1);
+      seite("Deine Sterne", `<h2 class="rb-gross">${schnitt.toLocaleString("de-DE", { maximumFractionDigits: 1 })}</h2><p class="rb-unter">Sterne im Schnitt, ${r.verteilung[9]} Mal volle fünf.</p>
+        <div class="rb-saeulen sterne-saeulen">${r.verteilung.map((n, i) => `<div><span style="height:${Math.round(n / maxV * 100)}%"></span><small>${i % 2 ? (i + 1) / 2 : ""}</small></div>`).join("")}</div>`);
+    }
+    seite("Das Beste des Jahres", `<h2>Deine fünf</h2><ol class="rb-liste">${r.top.map((f) => {
+      const v = linkVon(f);
+      return `<li><button data-id="${f.id}" data-rb-zu><span class="titel">${text(f.titel)} <span class="jahr">${f.jahr ?? ""}</span></span>
+        <span class="leise">${sterne(r.besteWertung(f))}${v ? ` · ${text(zustand.denker[v.d]?.name ?? "")}` : ""}</span></button></li>`;
+    }).join("")}</ol>`);
+    const dekaden = Object.entries(r.jahrzehnte).sort((a, b) => b[1] - a[1]);
+    if (dekaden.length) seite("Zeitreise", `<h2>Die ${dekaden[0][0]}er</h2><p class="rb-unter">sind dein Jahrzehnt: ${dekaden[0][1]} Filme daraus.</p>
+      ${r.aeltester ? `<p class="fliess">Am weitesten zurück ging es mit „${text(r.aeltester.titel)}“ aus dem Jahr ${r.aeltester.jahr}.</p>` : ""}
+      <p class="leise">${dekaden.slice(1, 5).map(([d, n]) => `${d}er: ${n}`).join(" · ")}</p>`);
+    if (r.bergman.length || r.tarkowski.length) seite("Deine Regisseure", `<h2>${r.bergman.length} × Bergman<br>${r.tarkowski.length} × Tarkowski</h2>
+      <p class="fliess">${[...r.bergman, ...r.tarkowski].map((f) => text(f.titel)).join(", ")}.</p>`);
+    if (r.denker.length) {
+      const [d0, n0] = r.denker[0];
+      seite("Dein Denker des Jahres", `<h2>${text(zustand.denker[d0]?.name ?? d0)}</h2><p class="rb-unter">ist dir in ${n0} ${n0 === 1 ? "Film" : "Filmen"} begegnet.</p>
+        ${r.denker.length > 1 ? `<p class="fliess">Danach: ${r.denker.slice(1).map(([d, n]) => `${text(zustand.denker[d]?.name ?? d)} (${n})`).join(", ")}.</p>` : ""}
+        <button class="knopf" data-denker="${d0}" data-rb-zu>Porträt lesen</button>`);
+    }
+    const ja = r.stellungen.filter(([, v]) => v.s === "ja").length, nein = r.stellungen.filter(([, v]) => v.s === "nein").length;
+    if (r.stellungen.length || r.notizen.length || r.gelesen) {
+      const folge = Object.entries(r.je).filter(([, e]) => e.n >= 2).sort((a, b) => (b[1].ja - b[1].nein) / b[1].n - (a[1].ja - a[1].nein) / a[1].n)[0];
+      seite("Selbst gedacht", `<h2>${r.stellungen.length} Stellungnahmen</h2><p class="rb-unter">${ja} Mal zugestimmt, ${nein} Mal widersprochen.</p>
+        <p class="fliess">${folge && folge[1].ja > folge[1].nein ? `Am ehesten folgst du ${text(zustand.denker[folge[0]]?.name ?? "")}. ` : ""}${r.notizen.length ? `Du hast ${r.notizen.length} ${r.notizen.length === 1 ? "Notiz" : "Notizen"} geschrieben.` : "Notizen hast du noch keine geschrieben."}${r.gelesen ? ` Gelesen hast du ${r.gelesen} ${r.gelesen === 1 ? "Porträt" : "Porträts"}.` : ""}</p>
+        ${r.laengste ? `<blockquote>${text(r.laengste.text.length > 260 ? `${r.laengste.text.slice(0, 260)}…` : r.laengste.text)}</blockquote><p class="leise">Deine ausführlichste Notiz · ${text(bezugText(r.laengste.bezug))}</p>` : ""}`);
+    }
+    seite("Zum Schluss", `<h2>Würdest du dieses Filmjahr noch einmal genau so wollen?</h2>
+      <p class="fliess">Nietzsches Probe: jeden Film noch einmal, in derselben Reihenfolge, auch die schlechten.</p>
+      <button class="knopf haupt" data-neu="frei" data-neu-id="" data-rb-zu>Gedanken zum Jahr notieren</button>`);
+    $("#rb-spur").innerHTML = seiten.join("");
+    $("#rb-punkte").innerHTML = seiten.map((_, i) => `<span class="${i ? "" : "an"}"></span>`).join("");
+    $("#rueckblick").hidden = false;
+    $("#rb-spur").scrollLeft = 0;
+    document.body.style.overflow = "hidden";
+  }
+  function rueckblickSchliessen() {
+    $("#rueckblick").hidden = true;
+    document.body.style.overflow = "";
   }
 
   // ---- Live-Abgleich mit Letterboxd ----
@@ -946,6 +1056,9 @@
     });
     document.addEventListener("click", (e) => {
       if (e.target.closest("#wunsch-kopieren")) return wunschKopieren();
+      if (e.target.closest("[data-rueckblick]")) return rueckblickOeffnen();
+      // Schließt den Rückblick und lässt den Klick danach normal weiterlaufen (Film, Denker, Notiz).
+      if (e.target.closest("[data-rb-zu]")) rueckblickSchliessen();
       if (e.target.closest("#bild")) { $("#bild").hidden = true; return; }
       if (e.target.closest("#notiz-speichern")) return notizSpeichern();
       if (e.target.closest("#notiz-loeschen")) return notizLoeschen();
@@ -996,12 +1109,16 @@
       if (film) return filmOeffnen(film.dataset.id);
       if (e.target.closest("[data-zu]")) schliessen();
     });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") schliessen(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { rueckblickSchliessen(); schliessen(); } });
     document.querySelector(".leiste").addEventListener("click", (e) => {
       const b = e.target.closest("[data-ziel]");
       if (b) ansichtZeigen(b.dataset.ziel);
     });
     new IntersectionObserver((e) => { if (e[0].isIntersecting) mehr(); }, { rootMargin: "600px" }).observe($("#nachladen"));
+    $("#rb-spur").addEventListener("scroll", (e) => {
+      const i = Math.round(e.target.scrollLeft / e.target.clientWidth);
+      document.querySelectorAll("#rb-punkte span").forEach((p, j) => p.classList.toggle("an", i === j));
+    }, { passive: true });
   }
 
   function ansichtZeigen(ziel) {
@@ -1017,12 +1134,14 @@
     denkenLaden();
     gelesenLaden();
     try {
-      const [daten, denker, impulse, vertiefung, zeit, portraets, watchlist] = await Promise.all([
+      const [daten, denker, impulse, vertiefung, zeit, portraets, watchlist, regie] = await Promise.all([
         ...["data/filme.json", "data/denker.json", "data/impulse.json", "data/vertiefung.json"].map(async (u) => (await fetch(u)).json()),
         fetch("data/zeitstrahl.json").then((r) => r.json()).catch(() => ({ epochen: [], denker: {} })),
         fetch("data/portraets.json").then((r) => r.json()).catch(() => ({})),
         fetch("data/watchlist.json").then((r) => r.json()).catch(() => ({ themen: {}, filme: {} })),
+        fetch("data/regie.json").then((r) => r.json()).catch(() => ({ bergman: [], tarkowski: [] })),
       ]);
+      zustand.regie = regie;
       zustand.watchlist = watchlist;
       zustand.zeit = zeit;
       zustand.portraets = portraets;
