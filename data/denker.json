@@ -899,6 +899,36 @@
    "zitat": "Alles wirkliche Leben ist Begegnung.",
    "quelle": "Ich und Du",
    "lesen": "Martin Buber, Ich und Du"
+  },
+  "s:synecdoche-new-york-2008": {
+   "d": "montaigne",
+   "begriff": "Das ganze Leben in einem Werk",
+   "text": "Caden will ein Theaterstück bauen, das sein ganzes Leben enthält, und stirbt, bevor es fertig ist. Montaigne hat das Gegenteil versucht: Er schrieb sich selbst auf, in Bruchstücken, ohne je fertig zu werden. Er fand darin Gelassenheit, wo Caden nur Angst findet.",
+   "zitat": "Jeder Mensch trägt die ganze Gestalt des Menschseins in sich.",
+   "quelle": "Essais III, 2 (sinngemäß)",
+   "lesen": "Essais, Buch III, Kap. 2 „Über die Reue“"
+  },
+  "s:woman-in-the-dunes-1964": {
+   "d": "camus",
+   "begriff": "Der glückliche Sisyphos",
+   "text": "Ein Insektensammler wird in einer Sandgrube festgehalten und muss jede Nacht Sand schaufeln, der am nächsten Tag wieder da ist. Das ist Sisyphos ganz wörtlich. Camus sagt, man müsse ihn sich glücklich vorstellen. Der Film prüft, ob das stimmt oder nur Gewöhnung ist.",
+   "zitat": "Wir müssen uns Sisyphos als einen glücklichen Menschen vorstellen.",
+   "quelle": "Der Mythos des Sisyphos",
+   "lesen": "Der Mythos des Sisyphos, letztes Kapitel"
+  },
+  "s:silence-2016": {
+   "d": "weil",
+   "begriff": "Gott in der Abwesenheit",
+   "text": "Ein Jesuit betet in Japan, während Gläubige seinetwegen gefoltert werden, und Gott schweigt. Simone Weil hat diese Stille nicht als Gegenbeweis gelesen. Für sie zeigt sich Gott in der Welt gerade als Abwesenheit, und Liebe zum Leidenden kann wichtiger sein als die eigene Reinheit.",
+   "lesen": "Schwerkraft und Gnade"
+  },
+  "s:andrei-rublev-1966": {
+   "d": "dostojewski",
+   "begriff": "Schönheit, die rettet",
+   "text": "Rublev malt Ikonen in einem Russland aus Hunger, Folter und Überfällen. Nach einem Mord legt er Pinsel und Stimme nieder. Erst ein Junge, der eine Glocke gießt, bringt ihn zurück. Dostojewski glaubte wie Tarkowski, dass Schönheit mehr ist als Schmuck: eine Kraft, die retten kann.",
+   "zitat": "Die Schönheit wird die Welt retten.",
+   "quelle": "Der Idiot (Ippolit über Fürst Myschkin)",
+   "lesen": "Der Idiot"
   }
  }
 }
