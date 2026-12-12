@@ -929,6 +929,22 @@
    "zitat": "Die Schönheit wird die Welt retten.",
    "quelle": "Der Idiot (Ippolit über Fürst Myschkin)",
    "lesen": "Der Idiot"
+  },
+  "s:dogville-2003": {
+   "d": "hegel",
+   "begriff": "Strafe als Achtung",
+   "text": "Grace verzeiht dem Dorf alles, auch die Kette um ihren Hals. Ihr Vater nennt das Hochmut: Wer jedem vergibt, traut niemandem Verantwortung zu. Hegel hat dasselbe gedacht. Wer einen Menschen bestraft, behandelt ihn als vernünftiges Wesen, das wusste, was es tat.",
+   "zitat": "Darin, dass die Strafe als sein eigenes Recht enthaltend angesehen wird, wird der Verbrecher als Vernünftiges geehrt.",
+   "quelle": "Grundlinien der Philosophie des Rechts, § 100 (sinngemäß)",
+   "lesen": "Grundlinien der Philosophie des Rechts, §§ 90–103"
+  },
+  "s:the-marriage-of-maria-braun-1979": {
+   "d": "adorno",
+   "begriff": "Kein richtiges Leben im falschen",
+   "text": "Maria will nur eines: ihre Ehe mit Hermann, die nach einem halben Tag Krieg unterbrochen wurde. Dafür rechnet, verhandelt und verkauft sie sich im Wirtschaftswunder. Adorno fragt, ob man in einer Welt, in der alles zur Ware wird, die Liebe heil halten kann.",
+   "zitat": "Es gibt kein richtiges Leben im falschen.",
+   "quelle": "Minima Moralia, Aphorismus 18",
+   "lesen": "Minima Moralia"
   }
  }
 }
